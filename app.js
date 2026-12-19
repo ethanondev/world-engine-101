@@ -17,13 +17,13 @@ el('theme').onclick=()=>{
 };
 let policy={...defaults},pair,policies,arm=0,seed=1,batch,metric='users';
 let selected=0,paused=false,speed=1,elapsed=0,last=0,lastDraw=0,mark=null;
-const island=()=>pair[arm];
-const finished=()=>yearOf(island())===2036;
+const city=()=>pair[arm];
+const finished=()=>yearOf(city())===2036;
 const questions={
-  adoption:['How does faster AI adoption change life by 2036?','Yearly chance an online nonuser starts using AI. Pick an island to watch.'],
+  adoption:['How does faster AI adoption change life by 2036?','Yearly chance a nonuser starts using AI. Pick a city to watch.'],
   access:['What changes when people can use AI?','A has no AI. B starts with 15 trained users and allows adoption.'],
   training:['What if people adapted to AI instantly?','New users on A need practice. On B they get the work bonus immediately.'],
-  innovation:['What if AI speeds up innovation?','Both islands use AI. Only B gets extra research from trained users.']
+  innovation:['What if AI speeds up innovation?','Both cities use AI. Only B gets extra research from trained users.']
 };
 function treatmentLabel(i){
   const p=policies[i];
@@ -36,8 +36,8 @@ function treatmentLabel(i){
 }
 const choose=(sel,items)=>el(sel).replaceChildren(...items.map(([v,label])=>new Option(label,v)));
 choose('seed',Array.from({length:30},(_,i)=>[i+1,'#'+(i+1)]));
-berry(el('berryIcon').getContext('2d'),9,11);
-const defaultTip='Click a person or plant berries on grass.';
+cart(el('cartIcon').getContext('2d'),9,12);
+const defaultTip='Select a person or add a cart at a crossing.';
 let tipTimer;
 function tip(message){
   clearTimeout(tipTimer);put('tip',message);
@@ -61,7 +61,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&e.target===document.body&&!el('settings').open&&!el('simulation').hidden){e.preventDefault();if(!e.repeat)el('pause').click()}
 });
 function inspect(id){
-  selected=id;el('resident').value=id;put('tag',island().people[id].name.split(' ')[0]);
+  selected=id;el('resident').value=id;put('tag',city().people[id].name.split(' ')[0]);
   const icon=el('avatar'),c=icon.getContext('2d');
   c.clearRect(0,0,21,21);icon.style.background=costumes[id%5][5];sprite(c,id%5,11,20);
   refresh();
@@ -71,7 +71,7 @@ canvas.onkeydown=e=>{
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();inspect((selected+(e.key==='ArrowRight'?1:99))%100)}
 };
 canvas.onclick=e=>{
-  const x=e.offsetX*704/canvas.clientWidth,y=e.offsetY*528/canvas.clientHeight;
+  const x=e.offsetX*canvas.width/canvas.clientWidth,y=e.offsetY*canvas.height/canvas.clientHeight;
   let closest=14**2,target=null;
   for(const {p,x:px,y:py} of visible){
     const distance=(x-px)**2+(y-py+9)**2;
@@ -79,17 +79,17 @@ canvas.onclick=e=>{
   }
   if(target)return inspect(target.id);
 
-  if(finished())return tip('Replay to plant berries.');
-  tip(plant(pair[0],x,y)&&plant(pair[1],x,y)?'Planted on both islands.':'Choose open grass away from bushes.');
+  if(finished())return tip('Replay to add carts.');
+  tip(addMarket(pair[0],x,y)&&addMarket(pair[1],x,y)?'Cart added to both cities.':'Choose an empty crossing.');
   refresh();
 };
 // Labels, units and the rule to inspect for each result.
 const metrics={
-  users:['AI users','Blue markers show AI users. Each January, online nonusers get a chance to start.',usesAI],
+  users:['AI users','Blue markers show AI users. Each person represents 1% of the city.',usesAI],
   trained:['Adapted','Trained users have finished learning. Training costs 12% of output until the work bonus kicks in.',skilled],
   tools:['Innovations','Trained users speed up research.'],
   goods:['Goods made','Total output since 2026. Training costs time. Skill and workshop robots increase output.'],
-  food:['Hungry months','One hungry resident for a month counts once. Trained growers improve meals. Markers show hunger now.',p=>p.hunger>=50],
+  food:['Hungry months','One hungry resident for a month counts once. Trained chefs improve meals. Markers show hunger now.',p=>p.hunger>=50],
   health:['Sick months','One ill resident for a month counts once. Trained medics help recovery. Red crosses show illness now.',p=>p.sick],
   safety:['Thefts','Total thefts. We assume AI creates opportunities for theft. Patrols and alerts reduce risk.'],
   low:['Lower income','Residents in the lowest income group. AI skills raise promotion chances. Hunger and illness can push people down.',p=>p.band===0],
@@ -104,15 +104,15 @@ for(const [key,[label]] of Object.entries(metrics)){
   el('metrics').append(button);
 }
 function refresh(){
-  const w=island(),p=w.people[selected],y=yearOf(w);
-  put('day',y);put('time',months[w.phase]);put('food',sum(w.sites,b=>b.stock)+' berries');
+  const w=city(),p=w.people[selected],y=yearOf(w);
+  put('day',y);put('time',months[w.phase]);put('food',sum(w.sites,b=>b.stock)+' meals');
   put('job',jobs[p.job]+' · '+bands[p.band]);
   put('task',p.task);put('health',p.sick?'Ill':p.immune?'Immune':'Well');
   el('health').classList.toggle('sick',p.sick);
   el('hunger').value=p.hunger;put('pct',Math.floor(p.hunger)+'%');
   put('wallet',fmt(p.cash)+' coins · '+p.meals+' meals');
-  const status=(q,online)=>skilled(q)?'Trained':usesAI(q)?q.practice+' mo left':rank(q)<online?'No AI':'Offline';
-  put('personal',pair.map((world,i)=>(i?'B':'A')+' · '+status(world.people[selected],world.online)).join('   /   '));
+  const status=q=>skilled(q)?'Trained':usesAI(q)?q.practice+' mo left':'No AI';
+  put('personal',pair.map((world,i)=>(i?'B':'A')+' · '+status(world.people[selected])).join('   /   '));
   put('viewTitle','Outcomes · '+y);put('runLabel','Run '+seed);
   const scores=pair.map(results);
   policies.forEach((r,i)=>{
@@ -128,6 +128,7 @@ function refresh(){
     row.setAttribute('aria-label',metrics[key][0]+', A '+vals[0]+', B '+vals[1]);
   }
   const [name,help,test]=metrics[metric];
+  put('difference',difference(metric,scores[0][metric],scores[1][metric]));
   mark=test;
   put('overlay',(arm?'B':'A')+' · '+name+' · '+value(metric,scores[arm][metric]));
   const extra=metric==='tools'?' '+(tools.slice(0,w.level).join(', ')||'None yet')+'. '+w.ideas.toFixed(1)+' points'+(thresholds[w.level]?' of '+thresholds[w.level]+' for the next tool.':'.'):'';
@@ -137,11 +138,18 @@ function refresh(){
   el('step').disabled=finished();
   renderMap(w,selected,mark,elapsed/540);
 }
+function difference(key,a,b){
+  const delta=b-a;
+  const unit=['users','trained','low','trust'].includes(key)?(Math.abs(delta)===1?' percentage point':' percentage points'):'';
+  return 'B vs. A · '+(delta>0?'+':'')+Number(delta.toFixed(1))+unit+(a?' ('+(delta>0?'+':'')+(100*delta/a).toFixed(1)+'% relative)':'');
+}
 function showRange(){
   if(!batch)batch=compareRuns(policy);
   const delta=Array.from({length:30},(_,i)=>batch[i*2+1][metric]-batch[i*2][metric]);
-  const diff=sum(delta,n=>n)/30;
-  put('range',metrics[metric][0]+' in 2036 · B minus A averaged '+diff.toFixed(1)+' (range '+Math.min(...delta)+' to '+Math.max(...delta)+(metric==='trust'?' percentage points':'')+'). Same factors, original terrain. Simulated variation only.');
+  const mean=i=>sum(batch.filter((_,j)=>j%2===i),r=>r[metric])/30;
+  const a=mean(0),b=mean(1);
+  put('range',metrics[metric][0]+' in 2036 · A '+a.toFixed(1)+' vs. B '+b.toFixed(1)+'. '+difference(metric,a,b)+'. Paired range '+Math.min(...delta)+' to '+Math.max(...delta)+'. Original map, simulated variation.');
+  return {a,b,min:Math.min(...delta),max:Math.max(...delta)};
 }
 el('spread').ontoggle=()=>{if(el('spread').open)showRange()};
 el('save').onclick=()=>{
@@ -154,11 +162,14 @@ el('save').onclick=()=>{
 function restart(){
   policies=[0,1].map(i=>treatment(policy,i));
   pair=startPair(seed,policies);
+  for(const b of experiments)b.setAttribute('aria-pressed',b.dataset.test===policy.test);
   put('question',questions[policy.test][0]);put('intro',questions[policy.test][1]);
   elapsed=0;setPause(true);inspect(selected);
 }
-el('test').onchange=()=>{
-  draft.test=policy.test=el('test').value;batch=null;arm=0;
+const experiments=document.querySelectorAll('#experiments button');
+for(const button of experiments)button.onclick=()=>{
+  if(button.dataset.test===policy.test)return;
+  draft.test=policy.test=button.dataset.test;batch=null;arm=0;
   metric={adoption:'users',training:'trained',innovation:'tools',access:'users'}[policy.test];
   sync();restart();
 };
@@ -174,12 +185,11 @@ el('compare').onclick=()=>{if(finished()){restart();setPause(false)}else advance
 el('step').onclick=()=>advance(false);
 el('reset').onclick=()=>{selected=arm=0;metric='users';rate(1);restart()};
 const sliders=[
-  ['a','A · Adoption',0,50,'Annual chance an online nonuser starts using AI on island A.'],
-  ['b','B · Adoption',0,50,'The same chance on island B. Compare it with A.'],
+  ['a','A · Adoption',0,50,'Annual chance a nonuser starts using AI in city A.'],
+  ['b','B · Adoption',0,50,'The same chance in city B. Compare it with A.'],
   ['training','Time to adapt',0,24,'Months of practice before a new user becomes skilled.'],
   ['boost','Work bonus',0,50,'Extra output for a trained user.'],
   ['innovation','Research boost',0,200,'Extra research if everyone is trained. Half trained gives half the boost.'],
-  ['gap','Connectivity',0,15,'Share of offline residents who connect each year.',.1],
   ['tax','Income tax',0,50,'Share of income collected for services and transfers.'],
   ['care','Health',0,100,'More care speeds recovery and reduces transmission.'],
   ['police','Policing',0,100,'Patrols deter theft. Heavy enforcement can lower trust.'],
@@ -204,7 +214,7 @@ function sync(){
   const paired=draft.test==='adoption';
   el('b').parentElement.hidden=!paired;
   document.querySelector('label[for="a"]').textContent=paired?'A · Adoption':'Adoption';
-  put('aHelp',paired?'Yearly chance an online nonuser starts using AI on island A.':'Annual chance an online nonuser adopts AI where available.');
+  put('aHelp',paired?'Yearly chance a nonuser starts using AI in city A.':'Annual chance a nonuser adopts AI where available.');
   put('trainingHelp',draft.test==='training'?'Months to adapt on A. B always trains instantly.':'Months of practice before a new user becomes skilled.');
   put('innovationHelp',draft.test==='innovation'?'Maximum extra research on B. A has no boost.':'Extra research if everyone is trained. Half trained gives half the boost.');
   for(const [key] of sliders){
@@ -215,7 +225,7 @@ const budgets=['care','police','research'];
 sliders.forEach(([key,title,min,max,help,step=1],i)=>{
   const label=document.createElement('div');label.className='slider';
   label.innerHTML='<label for="'+key+'">'+title+'</label><input id="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" aria-describedby="'+key+'Help"><output for="'+key+'" id="'+key+'Out"></output><small id="'+key+'Help">'+help+'</small>';
-  el(i<6?'assumptions':'taxes').append(label);
+  el(i<5?'assumptions':'taxes').append(label);
   el(key).oninput=()=>{
     draft[key]=+el(key).value;
     if(budgets.includes(key)){
@@ -237,7 +247,7 @@ function animate(now){
       if(finished()){elapsed=540;setPause(true)}
       refresh();lastDraw=now;
     }else if(now-lastDraw>48){
-      renderMap(island(),selected,mark,elapsed/540);lastDraw=now;
+      renderMap(city(),selected,mark,elapsed/540);lastDraw=now;
     }
   }
   requestAnimationFrame(animate);

@@ -1,32 +1,38 @@
 # Project World Engine 101
 
-How does faster AI adoption change life for 100 residents by 2036?
+**How does AI use affect a city of 100 people over ten years?** Open `index.html`, pick one of four experiments and click **Run to 2036**. Select any outcome to see its rule. **Compare 30 runs** shows how the answer varies.
 
-Open index.html. No install, account or server is required. Use the moon for dark mode. Click a resident to compare their training status across islands. Click grass to add a berry bush to both. Space pauses or resumes the simulation.
+## Simulated results
 
-## Try the four questions
+Each row compares 30 matched pairs of fictional cities. A and B share the same people, events and random draws. Results use the default map. New York inspired the design. These results describe our rules and cannot predict what will happen in New York.
 
-Choose a question above the results. The paired islands start in January 2026. Run to 2036 finishes ten years. A and B switch the visible island. Choose an outcome for its rule and open Compare 30 runs for variation across seeds. CSV exports use the original terrain and current factors.
-
-| Question | Island A | Island B |
+| Experiment | A → B | Average result by January 2036 |
 | --- | --- | --- |
-| AI adoption | 8% annual adoption chance | 15% annual adoption chance |
-| AI vs. no AI | No AI | 15 initial trained users and 8% annual adoption |
-| Time to adapt | New users train for 12 months | New users train instantly |
-| Innovation | No research bonus from AI | Up to 100% more research at full training |
+| AI adoption | 8% → 15% yearly chance per nonuser | AI use averaged 64.50% vs. 84.97%. Output was 2.72% higher in B. |
+| AI vs. no AI | No AI → AI available | Output was 8.36% higher in B. Thefts rose 8.39%. |
+| Time to adapt | 12 months → instant training | Output rose 1.58% with the same number of AI users. |
+| Innovation | No AI research bonus → up to double the research | Cities unlocked 3.00 vs. 3.73 tools on average. Output rose 0.18%. |
 
-These are adjustable defaults. Adoption applies to online nonusers. Only the tested factor changes within a pair. Both islands use the same random draws for a given resident, time and event. New users join each January, including the final snapshot. They contribute to work starting the following simulation step. Trained users, health, policing and research affect the economy through assumed rules explained in References.
+**How to read the gap** — 84.97% minus 64.50% is **20.47 percentage points**. Relative to A, that’s **31.73% more users** using unrounded averages. The gap ranged from 15 to 29 people across pairs. This is a gap between scenarios in the same year. The earlier 17.6-point gap came from the retired model, which limited eligibility to connected residents.
 
-## Interpret the results
+In the adoption test, B produced more goods in all 30 pairs but recorded more hungry months in 8. The range reflects randomness within the model. It cannot tell us whether the rules are realistic.
 
-This is a simulation of invented mechanisms. The internet baseline comes from ITU. OpenAI and Anthropic provide research context. Neither supplies the island’s rates or outcomes. Comparing 30 seeds shows sensitivity to random events under fixed assumptions. It cannot validate those assumptions.
+## What we programmed
 
-Try setting both adoption rates to 8%. Each pair should match across all nine measures. Then raise B to 15% and check whether output and illness move consistently across runs.
+- **Population** — 100 fixed residents, five jobs and three income groups starting at 60 lower, 35 middle and 5 upper. One person represents one percentage point. No births, deaths or migration.
+- **AI use** — 15 people start trained wherever AI is available. Every nonuser in those cities has a chance to join each January from 2027 through 2036. The default is 8% outside the faster scenario. Nobody quits.
+- **Work** — Training cuts output by 12%. Trained workers produce 20% more than untrained nonusers and have better promotion odds. Hunger, illness and theft reduce output.
+- **Innovation** — Research speeds up with the trained share. At 2.5, 5.5, 9 and 13 research points, cities unlock better kitchens, clinic triage, theft alerts and robots. Robots add 12% to output.
+- **Food and health** — Residents seek food at 50% hunger. Trained chefs improve meals. Ten people start ill in 2026 and 2031. Close contact spreads illness. Trained medics help recovery.
+- **Safety and budgets** — We assume AI skills also increase theft opportunities. Patrols and alerts deter theft. Theft and heavy patrols erode trust. A 25% tax funds care (30%), policing (15%), research (20%) and equal transfers (35%).
+- **Counting** — Goods, thefts and hungry or sick person-months accumulate over ten years. Other measures are snapshots. January 2036 adopters count as users before they contribute any work.
 
-## Code
+## Data and sources
 
-- model.js defines the experimental conditions, adoption and outcomes.
-- engine.js advances movement, food, health, work, safety and invention by one month per tick.
-- app.js handles the interface. art.js and village.js draw the island. card.js exports the selected result.
-- index.html contains the references and assumptions. references.js handles navigation.
-- Run `node test.cjs` to check all four questions across 30 seeds. An optional output path writes the default adoption results, for example `node test.cjs results.csv`.
+Microsoft estimated global generative AI use among ages 15–64 at [17.8% in Q1 2026](https://blogs.microsoft.com/on-the-issues/2026/05/07/the-state-of-global-ai-diffusion-in-2026/) and [18.8% in Q2](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/). That’s **+1.0 percentage point or +5.6% relative growth in one quarter**.
+
+[OpenAI’s plan](https://openai.com/index/built-to-benefit-everyone-our-plan/) and [research outlook](https://openai.com/index/research-acceleration-view-inside-openai/) motivated the innovation test. [Anthropic’s productivity analysis](https://www.anthropic.com/research/economic-index-primitives) motivated the work test. These sources provide context. We chose all simulation rates and effects ourselves.
+
+## Reproduce
+
+[Raw results](results.csv) contain 240 rows covering four experiments, 30 seeds and two cities. Run `node test.cjs rerun.csv --all` to regenerate them. The tests also check that identical adoption rates produce identical cities.

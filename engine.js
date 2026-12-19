@@ -11,7 +11,7 @@ const first=[
   'Ravi','Naomi','Marcus','Isabel','Oscar','Amina','Mateo','Sasha','Chase','Theo'
 ];
 const family=['Reed','Vale','Chen','Silva','Park'];
-const jobs=['Grower','Artisan','Trader','Medic','Builder'];
+const jobs=['Chef','Artisan','Trader','Medic','Builder'];
 const bands=['Lower income','Middle income','Upper income'];
 const sum=(a,f)=>a.reduce((n,p)=>n+f(p),0);
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
@@ -24,24 +24,29 @@ function draw(seed,t,id,channel){
   n=Math.imul(n^(n>>>15),0x846ca68b);
   return ((n^(n>>>16))>>>0)/4294967296;
 }
+// Manhattan grid. Destinations and markets sit at intersections.
+const avenues=Array.from({length:7},(_,i)=>64+132*i);
+const streets=Array.from({length:5},(_,i)=>206+110*i);
 function point(seed,t,id){
-  const a=draw(seed,t,id,0)*Math.PI*2,r=Math.sqrt(draw(seed,t,id,1));
-  return {x:352+218*r*Math.cos(a),y:279+108*r*Math.sin(a)};
+  return {x:avenues[Math.floor(draw(seed,t,id,0)*7)],y:streets[Math.floor(draw(seed,t,id,1)*5)]};
 }
 function newWorld(seed=19){
   const people=Array.from({length:100},(_,id)=>{
     const pos=point(seed,0,id);
+    if(id%2)pos.x=64+Math.floor(draw(seed,0,id,2)*792);
+    else pos.y=206+Math.floor(draw(seed,0,id,2)*440);
     return {id,name:first[id]+' '+family[Math.floor(id/20)],job:(id*7+Math.floor(id/5))%5,
       ...pos,goal:point(seed,1,id),hunger:draw(seed,0,id,4)*60,cash:10,
       sick:false,immune:0,practice:(id*37%100)<15?0:-1,meals:0,band:id%20<12?0:id%20<19?1:2,task:'Exploring',dir:1,steps:0};
   });
-  const bushes=[[183,264],[201,318],[252,215],[302,259],[363,200],[443,221],[509,264],[500,326],[417,352],[291,355],[380,304],[229,286],[474,282],[332,220],[355,372],[545,298]];
-  return {seed,people,index:0,phase:0,sites:bushes.map(([x,y])=>({x,y,stock:12})),
-    online:76,nutrition:43,yearCrime:0,trust:.7,ideas:0,level:0,output:0,crime:0,sickSteps:0,shortages:0};
+  const markets=streets.flatMap((y,j)=>avenues.filter((_,i)=>(i+j)%2===1).map(x=>({x,y,stock:12})));
+  return {seed,people,index:0,phase:0,sites:markets,
+    nutrition:43,yearCrime:0,trust:.7,ideas:0,level:0,output:0,crime:0,sickSteps:0,shortages:0};
 }
-function plant(w,x,y){
-  if(((x-352)/218)**2+((y-279)/108)**2>1||w.sites.some(b=>distance2(b,{x,y})<22**2))return false;
-  w.sites.push({x,y,stock:12});return true;
+function addMarket(w,x,y){
+  const a=avenues.find(v=>Math.abs(v-x)<=26),b=streets.find(v=>Math.abs(v-y)<=26);
+  if(!a||!b||w.sites.some(s=>s.x===a&&s.y===b))return false;
+  w.sites.push({x:a,y:b,stock:12});return true;
 }
 function outbreak(w){
   const order=[...w.people].sort((a,b)=>draw(w.seed,w.index,a.id,31)-draw(w.seed,w.index,b.id,31));
@@ -54,18 +59,19 @@ function move(w,p,t){
     let best=Infinity;
     for(const b of w.sites){
       if(!b.stock)continue;
-      const d=distance2(p,b);
+      const d=Math.abs(p.x-b.x)+Math.abs(p.y-b.y);
       if(d<best){best=d;food=b}
     }
   }
   if(food)p.goal=food;
-  else if(p.goal.stock!==undefined||distance2(p,p.goal)<20)p.goal=point(w.seed,t+2,p.id);
-  const dx=p.goal.x-p.x,dy=p.goal.y-p.y;
-  const d=Math.hypot(dx,dy),step=Math.min(d,p.sick?13:24);
-  p.task=food?'Seeking food':p.sick?'Recovering':['Tending crops','Crafting','Trading','Caring','Building'][p.job];
+  else if(p.goal.stock!==undefined||distance2(p,p.goal)===0)p.goal=point(w.seed,t+2,p.id);
+  const across=streets.includes(p.y)&&p.goal.x!==p.x&&(!avenues.includes(p.x)||p.goal.y===p.y||p.id%2);
+  const dx=across?p.goal.x-p.x:0,dy=across?0:p.goal.y-p.y;
+  const d=Math.abs(dx)+Math.abs(dy),step=Math.min(d,p.sick?22:44);
+  p.task=food?'Seeking food':p.sick?'Recovering':['Cooking','Crafting','Trading','Caring','Building'][p.job];
   p.prev={x:p.x,y:p.y};p.travel=step;
-  if(d){p.x+=dx*step/d;p.y+=dy*step/d;p.dir=dx<0?-1:1;p.steps+=step}
-  if(food&&d-step<12){
+  if(d){p.x+=dx*step/d;p.y+=dy*step/d;if(dx)p.dir=dx<0?-1:1;p.steps+=step}
+  if(food&&distance2(p,food)===0){
     if(p.cash>=1){
       food.stock--;p.cash--;p.hunger=Math.max(0,p.hunger-w.nutrition);p.meals++;p.task='Eating';
     }else p.task='Waiting for pay';

@@ -1,4 +1,4 @@
-// Cache terrain and character frames. Only people and fruit change each frame.
+// Cache terrain and character frames. Only people and markets change each frame.
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 function tile(w,h){
@@ -6,7 +6,7 @@ function tile(w,h){
   el.width=w;el.height=h;
   return el;
 }
-const ground=tile(352,264),back=tile(704,528);
+const back=tile(canvas.width,canvas.height);
 const frames=costumes.map((_,i)=>[0,1,2].map(k=>{
   const el=tile(16,18);sprite(el.getContext('2d'),i,8,18,1,k);return el;
 }));
@@ -14,47 +14,7 @@ let stage=-1;
 function settlement(level){
   if(level===stage)return;
   stage=level;
-  landscape(ground.getContext('2d'));
-  const c=back.getContext('2d');
-  c.imageSmoothingEnabled=false;c.drawImage(ground,0,0,704,528);
-  const dot=(...a)=>box(c,...a);
-  function house(x,y,color,roof,clinic=false){
-    oval(c,'#739947',x,y,26,5);
-    dot('#54303a',x-20,y-30,40,31);dot(color,x-18,y-26,36,25);
-    dot('#693e32',x-5,y-15,10,15);dot('#c87e3f',x-3,y-13,6,12);
-    dot('#ffec9b',x+1,y-7,2,2);
-    for(const a of [-15,8]){
-      dot('#58373e',x+a,y-18,8,10);dot('#8de3f2',x+a+1,y-17,6,7);dot('white',x+a+1,y-17,6,2);
-    }
-    for(let i=0;i<10;i++){
-      dot('#4b3336',x-14-i,y-41+i*2,28+2*i,3);
-      dot(roof,x-12-i,y-40+i*2,24+2*i,2);
-      if(i%2===0)dot('#ffffff48',x-12-i,y-40+i*2,24+2*i,1);
-    }
-    if(clinic){dot('white',x-7,y-38,15,15);dot('#d9383d',x-1,y-36,4,11);dot('#d9383d',x-5,y-32,12,4)}
-  }
-  function plot(x,y){
-    dot('#7f4a36',x,y,54,32);dot('#bd793e',x+2,y+2,50,28);
-    for(let i=0;i<6;i++)for(let j=0;j<3;j++){
-      const a=x+5+i*8,b=y+6+j*9;
-      dot('#7a442d',a,b+2,6,3);dot('#357742',a+1,b-1,4,4);
-      dot('#c7ed44',a-1,b-2,3,3);dot('#ffe342',a+3,b-3,3,3);
-    }
-  }
-  {plot(192,349);plot(438,357);house(258,160,'#ffe29d','#cb7040')}
-  {house(450,159,'#f8edbd','#488abb',true);house(145,213,'#ffe9be','#bd5536')}
-  {house(552,212,'#f3d5b7','#7461ae');house(346,420,'#ffd880','#b4542d')}
-  {
-    for(const x of [285,411]){
-      dot(ink,x-12,111,24,45);dot('#6592ab',x-10,113,20,41);dot('#9ecbdd',x-10,113,15,41);
-      for(let i=0;i<4;i++)for(let j=0;j<3;j++)dot('#386484',x-8+j*6,117+i*9,4,6);
-      dot(ink,x-1,101,2,10);dot('#ff7d3d',x-2,99,4,3);
-    }
-  }
-  if(stage>=1)for(const x of [282,399]){
-    dot(ink,x,395,36,20);
-    for(let i=0;i<4;i++)for(let j=0;j<2;j++){dot('#486db8',x+2+i*8,397+j*8,7,7);dot('#77befc',x+2+i*8,397+j*8,7,2)}
-  }
+  cityscape(back.getContext('2d'),level);
 }
 function drawResident(c,p,x,y,walk){
   c.save();c.translate(Math.round(x),Math.round(y));c.scale(p.dir,1);
@@ -84,12 +44,12 @@ function layout(w,amount){
 }
 function renderMap(w,selected,mark,amount){
   settlement(w.level);ctx.drawImage(back,0,0);
-  for(const b of w.sites)berry(ctx,b.x,b.y,b.stock>0);
+  for(const b of w.sites)cart(ctx,b.x+17,b.y+17,b.stock>0);
   const focus=w.people[selected];
   visible=layout(w,amount);
   const pos=visible[selected];
   ctx.strokeStyle='#543040bb';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
-  ctx.beginPath();ctx.moveTo(pos.x,pos.y);ctx.lineTo(focus.goal.x,focus.goal.y);ctx.stroke();
+
   const ordered=[...visible].sort((a,b)=>a.y-b.y);
   for(const {p,x,y} of ordered){
     oval(ctx,'#32472760',x,y,8,2);
@@ -110,5 +70,5 @@ function renderMap(w,selected,mark,amount){
   for(const {p,x,y} of ordered)if(p!==focus)drawOne(p,x,y);
   drawOne(focus,pos.x,pos.y);
   const tag=document.getElementById('tag');
-  tag.style.left=pos.x/704*100+'%';tag.style.top='calc('+((pos.y-22)/528*100)+'% - 6px)';
+  tag.style.left=pos.x/canvas.width*100+'%';tag.style.top='calc('+((pos.y-22)/canvas.height*100)+'% - 6px)';
 }

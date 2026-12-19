@@ -1,17 +1,14 @@
 // Each pair tests one change. All coefficients are illustrative.
-const defaults={test:'adoption',a:8,b:15,training:12,boost:20,innovation:100,gap:7.7,tax:25,care:30,police:15,research:20};
-const tools=['Crop sensors','Clinic triage','Theft alerts','Workshop robots'];
+const defaults={test:'adoption',a:8,b:15,training:12,boost:20,innovation:100,tax:25,care:30,police:15,research:20};
+const tools=['Smart kitchens','Clinic triage','Theft alerts','Workshop robots'];
 const thresholds=[2.5,5.5,9,13];
 const yearOf=w=>2026+w.index;
-const connected=(year,gap)=>Math.round(100-24*(1-gap/100)**(year-2026));
-const rank=p=>p.id*37%100;
 const skilled=p=>p.practice===0;
 const usesAI=p=>p.practice>=0;
 
 function enroll(w,policy,rate){
-  w.online=connected(yearOf(w),policy.gap);
   for(const p of w.people){
-    if(!usesAI(p)&&rank(p)<w.online&&draw(w.seed,w.index,p.id,45)<rate/100)
+    if(!usesAI(p)&&draw(w.seed,w.index,p.id,45)<rate/100)
       p.practice=policy.training;
   }
 }
@@ -24,7 +21,7 @@ function results(w){
   };
 }
 
-// Run one contrast at a time. Other sliders apply to both islands.
+// Run one contrast at a time. Other sliders apply to both cities.
 function treatment(policy,i){
   const rate=policy.test==='adoption'&&i?policy.b:policy.a;
   if(policy.test==='access'&&!i)return {...policy,rate:0,noAI:true};
@@ -47,7 +44,7 @@ function compareRuns(policy){
     while(yearOf(w)<2036)completeYear(w,settings,settings.rate);
     rows.push({seed:n,scenario:i?'B':'A',year:2036,test:policy.test,initialUsers:settings.noAI?0:15,
       rate:settings.rate,training:settings.training,boost:settings.boost,innovation:settings.innovation,
-      gap:settings.gap,tax:settings.tax,care:settings.care,police:settings.police,research:settings.research,...results(w)});
+      tax:settings.tax,care:settings.care,police:settings.police,research:settings.research,...results(w)});
   });
   return rows;
 }

@@ -24,7 +24,7 @@ button svg{width:18px}
 #status.stopped:before{background:#ffbf39;border-color:#a96f26}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(316px,28vw,368px);gap:22px;align-items:start}
 .panel{border:var(--border);border-radius:20px;background:var(--paper);box-shadow:0 4px var(--ink)}
-.island{overflow:hidden}
+.city{overflow:hidden}
 #map{position:relative;isolation:isolate;background:#51bdcf;user-select:none}
 canvas{image-rendering:pixelated;display:block}
 #world:focus-visible{outline:3px solid #5342da;outline-offset:-4px}
@@ -83,8 +83,8 @@ footer{text-align:center;font-size:13px;margin-top:22px}
 dialog{background:var(--paper);border:var(--border);border-radius:20px;color:var(--ink);width:min(92vw,640px);max-height:81vh;padding:0 22px 22px}
 dialog::backdrop{background:#202435ad}
 @media(min-width:961px){
- main{grid-template-areas:"island side"}
- .island{grid-area:island}
+ main{grid-template-areas:"city side"}
+ .city{grid-area:city}
  aside{grid-area:side}
 }
 @media(max-width:1200px){
@@ -248,7 +248,7 @@ aside section{padding:14px 17px}
 .dark #metrics button[aria-pressed=true]{background:#215355;color:#d6fff1}
 #spread{font-size:13px;margin-top:8px}
 #range,#personal{font-size:13px}
-#save,#restore{margin-top:8px;padding:6px 12px;font-size:13px}
+#meanCard,#save,#restore{margin-top:8px;padding:6px 12px;font-size:13px}
 #personal{font-weight:700;color:inherit}
 #settings .line{margin-top:12px}
 #overlay{pointer-events:none}
@@ -272,5 +272,19 @@ footer{flex-wrap:wrap;gap:6px 15px}
  #overlay{max-width:96%}
  footer span{width:100%}
 }
-#test{font-size:14px;padding:4px 6px;max-width:62%}
 @media(max-width:380px){#switch button{font-size:12px}.slider output{font-size:12px}}
+#experiments{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+#experiments button{padding:10px 6px;font-size:16px;box-shadow:0 2px #29283d}
+#experiments span{font-size:12px;border:1px solid currentColor;border-radius:6px;padding:2px 5px}
+#experiments button[aria-pressed=true]{background:var(--gold);color:#29283d}
+#difference{font-weight:700;font-size:13px;color:var(--ink)}
+.benchmark{padding:15px 20px;margin-top:20px}
+.benchmark h2{font-size:18px}
+.benchmark p{font-size:14px;margin:4px 0}
+@media(max-width:760px){
+ #experiments{grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px}
+ #experiments button{padding:8px 3px;font-size:13px;gap:5px}
+ #experiments span{font-size:10px;padding:2px 4px}
+}
+
+.exports{display:flex;gap:6px}

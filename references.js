@@ -16,6 +16,6 @@ function page(){
   if(reading)window.scrollTo(0,0);
 }
 el('sources').onclick=()=>{location.hash='references'};
-el('close').onclick=()=>{location.hash='island'};
+el('close').onclick=()=>{location.hash='city'};
 window.addEventListener('hashchange',page);
 page();
