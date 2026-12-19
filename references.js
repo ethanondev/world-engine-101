@@ -5,11 +5,11 @@ function page(){
   if(reading&&el('referencePage').hidden){
     wasRunning=!paused;returnY=scrollY;setPause(true);
     el('simulation').hidden=true;el('referencePage').hidden=false;
-    document.title='References · Project US World Engine';
+    document.title='References · Project Level Up';
     el('refTitle').focus({preventScroll:true});
   }else if(!reading&&!el('referencePage').hidden){
     el('referencePage').hidden=true;el('simulation').hidden=false;
-    document.title='Project US World Engine';
+    document.title='Project Level Up';
     if(wasRunning)setPause(false);
     el('sources').focus({preventScroll:true});window.scrollTo(0,returnY);
   }

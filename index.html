@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project US World Engine</title>
+  <title>Project Level Up</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script defer src="model.js"></script>
+  <script defer src="economy.js"></script>
   <script defer src="engine.js"></script>
 
   <script defer src="art.js"></script>
   <script defer src="village.js"></script>
+  <script defer src="dashboard.js"></script>
   <script defer src="app.js"></script>
   <script defer src="references.js"></script>
   <script defer src="card.js"></script>
@@ -23,7 +25,7 @@
     <path fill="#6abc45" d="M6 3h4v2h1v1H8V5H6zm10 1h2V2h3v2h-2v1h-3z"/>
     <path fill="#bd7144" d="M3 12h19v10H3z"/><path fill="#8d4d39" d="M3 15h19v2h-5v2h-3v-2h-4v3H7v-3H3zm15 5h4v2h-4z"/>
     <path fill="#65b43a" d="M3 11h19v4h-3v-1h-3v2h-3v-2H8v2H5v-1H3z"/><path fill="#b5e650" d="M3 11h19v2H3z"/>
-  </svg><span>Project <small>US</small> World Engine</span></h1>
+  </svg><span>Project <small>Level Up</small></span></h1>
   <div class="controls">
     <button id="sources">References</button><button id="theme" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z"/></svg>
@@ -40,7 +42,8 @@
   <button data-test="innovation"><span>04</span> Innovation</button>
 </nav>
 <main>
-  <section class="panel city" aria-label="City simulation">
+  <div class="city">
+  <section class="panel mapPanel" aria-label="City simulation">
     <div id="map">
       <canvas id="world" width="960" height="720" tabindex="0" aria-label="City map. Select residents with left and right arrows or the inspector. Click an empty intersection to add a food cart."></canvas>
       <div id="tag"></div><div id="overlay"></div>
@@ -50,15 +53,54 @@
       </div>
     </div>
     <div class="toolbar">
-      <span class="food"><canvas width="18" height="14" id="cartIcon" aria-hidden="true"></canvas><b id="food"></b></span>
-      <span id="tip" role="status">Select a person or add a cart at a crossing.</span>
+      <div class="districtBar">
+        <select id="district" aria-label="View district"></select>
+        <span>100 people shown</span>
+      </div>
+      <span class="food" title="Food packs available at the carts in this district"><canvas width="18" height="14" id="cartIcon" aria-hidden="true"></canvas><b id="food"></b></span>
+      <span id="tip" role="status">Stock at local carts. Select a person or add a cart at a crossing.</span>
       <button id="step">+1 year</button>
       <button id="factors" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 15h16"/><circle cx="6" cy="5" r="3" fill="#fff"/><circle cx="14" cy="15" r="3" fill="#fff"/></svg>Factors</button>
     </div>
   </section>
+  <section class="panel economy" aria-label="Economy of the selected city">
+    <div class="heading"><h2>City economy</h2><span id="marketTitle"></span></div>
+    <div class="trends">
+      <div><span>Purchases</span><em>2026 coins / month</em><b id="salesPlotNow"></b>
+        <svg id="salesPlot" viewBox="0 0 240 46" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="3"/><circle r="3" fill="currentColor"/></svg>
+        <small id="salesPlotRange"></small></div>
+      <div><span>Unemployment</span><em>% of residents</em><b id="workPlotNow"></b>
+        <svg id="workPlot" viewBox="0 0 240 46" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="3"/><circle r="3" fill="currentColor"/></svg>
+        <small id="workPlotRange"></small></div>
+      <div><span>Price index</span><em>points · 2026 = 100</em><b id="pricePlotNow"></b>
+        <svg id="pricePlot" viewBox="0 0 240 46" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="3"/><circle r="3" fill="currentColor"/></svg>
+        <small id="pricePlotRange"></small></div>
+    </div>
+    <p>Monthly values and ranges since 2026. Purchases use 2026 prices. The price index starts at 100.</p>
+    <p id="inflation"></p>
+    <h3>Labor market</h3>
+    <p id="jobsNow"></p>
+    <details><summary>Why can unemployment look low?</summary>
+      <p id="jobsRule"></p>
+      <p>Everyone belongs to the labor force. At the defaults, everyone starts employed. Residents who lose a job can find another in the same month. The chart counts people after hiring. Jobless months count everyone who missed payroll, including those just rehired. These are model choices, not US employment statistics.</p>
+      <p>Open Factors → Labor market to change the assumptions in both cities.</p>
+    </details>
+    <h3>Businesses</h3>
+    <div class="tableWrap" tabindex="0" aria-label="Sector accounts in coins" role="region">
+      <table><thead><tr><th>Sector</th><th>Jobs<small>people</small></th><th>Base pay<small>coins/month</small></th><th>Price<small>coins/unit</small></th><th>Sales<small>coins/month</small></th><th>Cash<small>coins</small></th></tr></thead>
+      <tbody id="industry"><tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    </div>
+    <p>Jobs count people. Base pay is coins per worker per month. Prices are coins per unit, including per food pack. Sales are coins per month and cash is in coins. Sales, taxes and spending cover the last completed month. Coin totals are rounded separately.</p>
+    <h3>City budget · coins last month</h3><p id="publicMoney"></p>
+    <h3>Where the money is</h3><p id="money"></p>
+    <details><summary>How do the food carts work?</summary>
+      <p>Each district starts with 17 carts holding 12 food packs each (204 total). One pack reduces hunger by 43 points, or 46 after smart kitchens. It represents several weeks of food. The counter tracks unsold packs in this district. Residents pay the food business when they reach a cart. New carts start empty.</p>
+    </details>
+  </section>
+  </div>
   <aside>
     <section class="panel lab">
-      <div class="heading"><b class="eyebrow">PAIRED SIMULATION</b><span id="count">100 people</span></div>
+      <div class="heading"><b class="eyebrow">AI &amp; THE ECONOMY</b><span id="count">10,000 people per city</span></div>
       <h2 id="question"></h2>
       <p class="sub" id="intro"></p>
       <div id="switch" role="group" aria-label="Choose a city">
@@ -66,43 +108,48 @@
         <button id="armA"><strong></strong><span></span><span></span></button>
         <button id="armB"><strong></strong><span></span><span></span></button>
       </div>
-      <p class="sub">Annual adoption is each nonuser’s chance of starting AI use that year.</p>
+      <p class="sub">Rates apply to nonusers every January from 2027. Nobody stops using AI in the model.</p>
       <button id="compare">Run to 2050 →</button>
     </section>
     <section id="summary" class="panel summary single">
-      <div class="heading"><h2 id="viewTitle">Outcomes</h2><button id="compareView" aria-pressed="false">Compare cities</button></div>
-      <div class="columnHeads" aria-hidden="true"><span>Choose a measure</span><b id="col1"></b><b id="col2"></b></div>
-      <div id="metrics" aria-label="Compare outcomes"></div>
+      <div class="heading"><h2 id="viewTitle">Citywide</h2><button id="compareView" aria-pressed="false">Compare cities</button></div>
       <p id="key"></p>
       <p id="difference"></p>
+      <div class="columnHeads" aria-hidden="true"><span>Choose a measure</span><b id="col1"></b><b id="col2"></b></div>
+      <div id="metrics" aria-label="Compare outcomes"></div>
       <details id="spread"><summary>Compare 30 pairs in 2050</summary>
         <p id="range"></p>
-        <div class="exports"><button id="save">Save CSV</button><button id="meanCard">Save comparison image</button></div>
+        <div class="exports"><button id="save" disabled>Save CSV</button><button id="meanCard" disabled>Save comparison image</button></div>
       </details>
     </section>
     <section class="panel inspect">
       <div class="line"><canvas id="avatar" width="21" height="21" aria-hidden="true"></canvas><div class="who"><select id="resident" aria-label="Inspect resident"></select><p id="job"></p></div></div>
       <div class="line"><strong id="task"></strong><span id="health"></span></div>
       <div class="line"><label for="hunger">Hunger</label><meter min="0" max="100" id="hunger"></meter><b id="pct"></b></div>
-      <div id="wallet"></div><p id="personal"></p>
+      <div id="wallet"></div><p id="income"></p><p id="personal"></p>
     </section>
   </aside>
 </main>
 <section class="panel benchmark" aria-label="Real-world AI use">
   <h2>What sets the baseline?</h2>
-  <p>Weekly AI use at work among US employees aged 18–64 rose from <b>32.01% to 34.84%</b> between Q3 2025 and Q3 2026. That’s +2.83 percentage points in a year, even though use fell from 39.23% in Q2 2026. The city starts with 35 users. Its default yearly chances are estimates assuming nobody quits.</p>
+  <p>Weekly AI use at work among employed US adults aged 18–64 rose from <b>32.01% to 34.84%</b> between Q3 2025 and Q3 2026. That’s +2.83 percentage points in a year, even though use fell from 39.23% in Q2 2026. Cities with AI start with 3,484 users out of 10,000. The model assumes that adoption is permanent.</p>
   <p><a href="#references">See the data and calculations →</a></p>
 </section>
 <footer>
-  <span>Simulated scenarios · 2026–2050</span>
+  <span>Exploratory simulation · 2026–2050</span>
   <button id="photo">Save image</button>
   <a href="https://github.com/ethanondev/world-engine-101" target="_blank" rel="noreferrer">GitHub ↗</a>
 </footer>
 <dialog id="settings" aria-labelledby="settingsTitle">
   <div class="heading"><h2 id="settingsTitle">Factors</h2><button id="done">Done</button></div>
-  <p class="sub">Changing a factor restarts both cities in 2026. The selected question determines what differs.</p>
+  <p class="sub">Type a value or drag a slider. Applying changes restarts both cities in 2026. The selected question determines what differs.</p>
   <div id="assumptions"></div>
-  <details><summary>City policy</summary>
+  <details id="laborPanel"><summary>Labor market</summary>
+    <p>Use the sliders or type values. Both cities use these rules. Rates are assumptions for this experiment.</p>
+    <div id="labor"></div>
+  </details>
+  <details><summary>Economy and city policy</summary>
+    <div id="business"></div>
     <p>Public services share tax revenue. Raising one budget can reduce the others. The rest goes back to residents.</p>
     <div id="taxes"></div>
   </details>
@@ -110,30 +157,39 @@
 </dialog>
 </div>
 <div id="referencePage" role="main" hidden aria-labelledby="refTitle">
-  <header role="presentation"><strong class="refBrand">Project <small>US</small> World Engine</strong><button id="close">← Back to city</button></header>
+  <header role="presentation"><strong class="refBrand">Project <small>Level Up</small></strong><button id="close">← Back to city</button></header>
   <h1 id="refTitle" tabindex="-1">References &amp; methods</h1>
-  <p id="refIntro">Evidence reviewed December 19, 2026. The first two sources inform the baseline and work bonus. The others help frame the experiments and their limits.</p>
+  <p id="refIntro">Reviewed December 2026. Sources 01 and 02 inform the adoption and output scenarios. Source 06 motivates the upper research setting. Other studies give context. The economic rules are illustrative.</p>
   <section id="methods" class="panel bibliography">
+    <h2>What the four comparisons test</h2>
+    <p>Both cities start with the same 10,000 residents and use matched random draws. These exploratory hypotheses were written after earlier runs. The following results use default settings across 30 paired seeds. Your changes affect the simulation, not this summary.</p>
+    <p><b>01 · Adoption.</b> Faster adoption might let households buy more. Purchases at starting prices rose 0.13% on average and increased in all 30 pairs.</p>
+    <p><b>02 · Access.</b> AI access might increase output. Total production was 1.68% higher on average and increased in all 30 pairs. Access changes both starting use and future adoption.</p>
+    <p><b>03 · Training.</b> Instant training might reduce time out of work. The result was mixed. Jobless months fell in 14 pairs and rose in 16, averaging 17.53 additional months across 10,000 residents over 24 years.</p>
+    <p><b>04 · Innovation.</b> An assumed research bonus might bring tools into use earlier. Each pair gained 132 tool months. Both cities finished with four tools. A tool available for one extra year adds 12 tool months.</p>
     <h2>How we set the numbers</h2>
-    <p><b>Adoption.</b> For every 100 employed US adults, 32.01 reported using AI for work in the previous week in Q3 2025 and 34.84 in Q3 2026. Divide the increase by the earlier nonuser share. With unrounded survey figures, this gives 4.17% for US baseline. Repeating the calculation for Q3 2024–25 gives 5.32% for Faster adoption. These are implied yearly chances under a no-exit assumption. Surveys measure net change and cannot tell us who started or stopped.</p>
-    <p><b>Limits.</b> The recent quarterly drop from 39.23% to 34.84% illustrates a trend the simulation cannot reproduce. We use the Q3 estimate as a rounded 2026 starting point. Repeating a fixed rate through 2050 is a scenario, not a forecast.</p>
+    <p><b>Adoption.</b> Among employed US adults aged 18–64, reported use of generative AI at work in the preceding week rose from 32.01% in Q3 2025 to 34.84% in Q3 2026. Divide the increase by the earlier nonuser share. With unrounded survey figures, this gives 4.17% for US baseline. Repeating the calculation for Q3 2024–25 gives 5.32% for Faster adoption. These are implied yearly chances under a no-exit assumption. Surveys measure net change and cannot tell us who started or stopped.</p>
+    <p><b>Limits.</b> The recent quarterly drop from 39.23% to 34.84% illustrates a trend the simulation cannot reproduce. We use Q3 2026 as a proxy for January 2026. Model adopters retain AI between jobs. The 24th adoption draw happens in January 2050 after production ends. This scenario cannot predict actual adoption.</p>
     <p><b>Work.</b> Dividing 2.08% of work hours by 34.84% of workers suggests roughly 6% of user time saved if hours are equal. We assume half converts to goods, giving a 3% bonus. The 12-month training delay is adjustable. New users keep normal output during training.</p>
-    <p><b>Innovation.</b> Only the AI-assisted research city in experiment 04 gets a research bonus, scaled by the trained share. The 90% maximum is an optimistic assumption extrapolated from one survey of scientists. The four tools eventually saturate. Unlocking them sooner can change cumulative output.</p>
-    <p><b>City rules.</b> A fixed population moves on a fictional grid. Food, local illness, theft, class changes and trust follow invented rules. Trust updates each January on a 0–100 scale. It blends 85% of the previous score with 15% of a target driven by transfers, theft and heavy policing. AI has no direct effect on trust. Identical conditions can give identical scores.</p>
+    <p><b>Innovation.</b> Only the AI-assisted research city in experiment 04 gets a research bonus, scaled by the trained share. The 90% maximum is an optimistic assumption extrapolated from one survey of scientists. The model caps innovation at four tools. Unlocking them sooner can change cumulative output.</p>
+    <p><b>City rules.</b> Each city has 100 districts of 100 people. Residents move, shop and spread illness within their district. All districts share production, public services, research and trust. Food, local illness, theft, class changes and trust follow invented rules. Trust updates each January on a 0–100 scale. It blends 85% of the previous score with 15% of a target driven by transfers, thefts per 100 people and heavy policing. AI has no direct effect on trust. Identical conditions can give identical scores.</p>
+    <p><b>Employment.</b> The defaults start at 0% unemployment. The monthly separation chance is 0.6% plus up to 3 percentage points from overstaffing and up to 8 from cash pressure. Each jobless resident has a 40% chance to try one random sector. Each sector can post at most 80 jobs per month. These assumptions are adjustable in Factors. No unemployment target is imposed.</p>
+    <p><b>Economy.</b> Five businesses pay wages and sell food, goods, retail services, care and housing. Stocks, sales and cash affect prices, hiring and layoffs. Tax receipts buy public services and the balance goes to all residents. Firms can invest and pay dividends. Output includes unsold goods. Real purchases count household consumption at starting prices. The price index weights all five sectors equally.</p>
+    <p><b>Scope.</b> The city has fixed residents, no banking, no credit, no migration, no foreign trade and no competing firms within sectors. The model gives trained workers a productivity bonus by design. It cannot establish a real economic effect. Differences across seeds exclude uncertainty about the assumptions.</p>
     <p><b>Replay and storage.</b> Both cities advance together with matching random draws. Only the selected city appears unless you compare. Replay restores the default map and keeps your factors. The app stores only your theme. Comparing 30 pairs computes 2050 outcomes in memory on the original map. The CSV includes city names and seed IDs for reproduction. Ranges describe randomness under fixed assumptions.</p>
   </section>
   <section id="references" class="panel bibliography">
     <h2>Data and studies</h2>
     <article><span>01</span><a href="https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWWORK" target="_blank" rel="noreferrer">St. Louis Fed · Weekly AI use at work ↗</a><p>Baseline. The US Real-Time Population Survey asks employed adults aged 18–64 about generative AI at work in the previous week. Q3 estimates were 28.19% in 2024, 32.01% in 2025 and 34.84% in 2026.</p></article>
     <article><span>02</span><a href="https://fred.stlouisfed.org/data/RPSGENAITSALL" target="_blank" rel="noreferrer">St. Louis Fed · Work hours saved ↗</a><p>Work scenario. Estimated savings were 2.08% of total work hours in Q3 2026. Nonusers are included. Bick, Blandin and Deming, The Rapid Adoption of Generative AI, Management Science (2026).</p></article>
-    <article><span>03</span><a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html" target="_blank" rel="noreferrer">US Census Bureau · AI at work, August 2026 ↗</a><p>In the March survey, 31% of recent workplace users reported saving one to two hours that week. Self-reported time savings can differ from measured output.</p></article>
+    <article><span>03</span><a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html" target="_blank" rel="noreferrer">US Census Bureau · AI at work, August 2026, revised September ↗</a><p>In the March survey, 31% of recent workplace users reported saving one to two hours that week. Self-reported time savings can differ from measured output.</p></article>
     <article><span>04</span><a href="https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report" target="_blank" rel="noreferrer">UK Home Office · Copilot evaluation ↗</a><p>Training use and experience were associated with more reported time savings. This supports testing a learning delay but does not establish its length.</p></article>
     <article><span>05</span><a href="https://openai.com/index/enterprise-ai-in-2027/" target="_blank" rel="noreferrer">OpenAI · Enterprise usage, December 2026 ↗</a><p>Enterprise usage varies sharply across firms. Tokens per active user measure intensity, so we do not use them to count new users.</p></article>
     <article><span>06</span><a href="https://openai.com/index/science-at-the-frontier/" target="_blank" rel="noreferrer">OpenAI · Science at the Frontier, November 2026 ↗</a><p>Survey participants estimated their work would take 1.9 times as long without AI. We test a deliberately optimistic 90% research bonus at full training only in experiment 04.</p></article>
-    <article><span>07</span><a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noreferrer">Anthropic · Undercurrents, December 2026 ↗</a><p>More exposed US industries saw faster productivity growth. Other economic changes could contribute. We removed automatic AI promotions.</p></article>
-    <article><span>08</span><a href="https://www.anthropic.com/research/working-papers/2026-05/ai-for-scientific-discovery-how-researchers-use-claude.pdf" target="_blank" rel="noreferrer">Anthropic · AI for scientific discovery, December 2026 ↗</a><p>Across 207,000 sessions, use differed by research field and task. Treating all jobs alike is a simplification.</p></article>
+    <article><span>07</span><a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noreferrer">Anthropic · Undercurrents, December 2026 ↗</a><p>More exposed US industries saw faster productivity growth. Other economic changes could contribute. This association cannot establish causation.</p></article>
+    <article><span>08</span><a href="https://www.anthropic.com/research/working-papers/2026-05" target="_blank" rel="noreferrer">Anthropic · AI for scientific discovery, December 2026 ↗</a><p>Across 207,000 sessions, use differed by research field and task. Treating all jobs alike is a simplification.</p></article>
     <article><span>09</span><a href="https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf" target="_blank" rel="noreferrer">Anthropic · Coding agents in the social sciences, December 2026 ↗</a><p>Researchers randomized to access started more projects without finishing more papers at six months. This motivates including a zero research bonus.</p></article>
-    <article><span>10</span><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/New-Future-Of-Work2026.pdf" target="_blank" rel="noreferrer">Microsoft Research · New Future of Work 2026 ↗</a><p>Workplace use varies by occupation, income and seniority. Our city assigns the same adoption chance to each nonuser.</p></article>
+    <article><span>10</span><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/New-Future-Of-Work2026.pdf" target="_blank" rel="noreferrer">Microsoft Research · New Future of Work 2026 ↗</a><p>Workplace use varies by industry, occupation and income. Our city assigns the same adoption chance to each nonuser.</p></article>
     <article><span>11</span><a href="https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/" target="_blank" rel="noreferrer">Microsoft AI Economy Institute · Global diffusion, Q2 2026 ↗</a><p>The June estimate of 18.8% covers global generative AI use among working-age people. The city uses US workplace data instead.</p></article>
     <article><span>12</span><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/" target="_blank" rel="noreferrer">Google DeepMind · Gemini 4 in science, December 2026 ↗</a><p>Research case studies illustrate potential gains in scientific workflows. They do not establish citywide effects.</p></article>
     <article><span>13</span><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/bulletins/publicopinionsandsocialtrendsgreatbritain/june2026" target="_blank" rel="noreferrer">UK Office for National Statistics · Public opinions, June 2026 ↗</a><p>Trust in AI varied by task. The city’s public trust score describes local services and safety. It does not measure trust in AI.</p></article>

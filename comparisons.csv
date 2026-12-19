@@ -1,0 +1,77 @@
+question,outcome,mean_unit,difference_unit,mean_A,mean_B,mean_B_minus_A,relative_to_A_percent,min_difference,max_difference,B_higher_pairs,equal_pairs,B_lower_pairs
+adoption,users,people,people,7652.53,8250.6,598.07,7.82,536.0,644.0,30,0,0
+adoption,trained,people,people,7552.33,8153.6,601.27,7.96,538.0,647.0,30,0,0
+adoption,tools,tools,tools,4.0,4.0,0.0,0.0,0.0,0.0,0,30,0
+adoption,goods,output units,output units,3218577.93,3223141.1,4563.17,0.14,680.0,8948.0,30,0,0
+adoption,consumed,2026 coins,2026 coins,2901535.5,2905375.33,3839.83,0.13,501.0,8117.0,30,0,0
+adoption,unemployed,people,people,111.87,112.97,1.1,0.98,-18.0,15.0,13,5,12
+adoption,prices,index points,index points,119.21,119.03,-0.18,-0.15,-0.78,0.37,8,1,21
+adoption,wage,coins/worker/month,coins/worker/month,1.4,1.4,0.0,0.06,-0.0,0.0,18,5,7
+adoption,rentGap,people,people,0.0,0.1,0.1,,0.0,1.0,3,27,0
+adoption,taxRevenue,coins,coins,924928.87,925389.53,460.67,0.05,-129.0,1401.0,29,0,1
+adoption,investment,coins,coins,148559.8,148272.53,-287.27,-0.19,-907.0,701.0,5,0,25
+adoption,rich,% of cash,percentage points,31.44,31.36,-0.08,-0.26,-0.23,0.12,4,1,25
+adoption,toolMonths,tool-months,tool-months,648.0,648.0,0.0,0.0,0.0,0.0,0,30,0
+adoption,joblessMonths,person-months,person-months,53094.67,53169.57,74.9,0.14,-106.0,305.0,20,0,10
+adoption,food,person-months,person-months,627079.87,625225.53,-1854.33,-0.3,-15142.0,13042.0,8,0,22
+adoption,health,person-months,person-months,28498.53,28629.97,131.43,0.46,-398.0,914.0,22,0,8
+adoption,safety,incidents,incidents,24385.2,24362.13,-23.07,-0.09,-45.0,2.0,1,0,29
+adoption,low,people,people,1917.23,1904.43,-12.8,-0.67,-59.0,20.0,8,2,20
+adoption,trust,points out of 100,points out of 100,76.16,76.19,0.03,0.04,0.0,0.06,29,1,0
+access,users,people,people,0.0,7652.53,7652.53,,7550.0,7730.0,30,0,0
+access,trained,people,people,0.0,7552.33,7552.33,,7444.0,7626.0,30,0,0
+access,tools,tools,tools,4.0,4.0,0.0,0.0,0.0,0.0,0,30,0
+access,goods,output units,output units,3165356.8,3218577.93,53221.13,1.68,48791.0,61383.0,30,0,0
+access,consumed,2026 coins,2026 coins,2856494.53,2901535.5,45040.97,1.58,40940.0,52471.0,30,0,0
+access,unemployed,people,people,110.67,111.87,1.2,1.08,-20.0,22.0,18,0,12
+access,prices,index points,index points,122.12,119.21,-2.91,-2.38,-3.5,-2.47,0,0,30
+access,wage,coins/worker/month,coins/worker/month,1.39,1.4,0.01,0.76,0.01,0.01,30,0,0
+access,rentGap,people,people,0.0,0.0,0.0,,0.0,0.0,0,30,0
+access,taxRevenue,coins,coins,919589.9,924928.87,5338.97,0.58,3720.0,6215.0,30,0,0
+access,investment,coins,coins,152951.4,148559.8,-4391.6,-2.87,-6455.0,-3291.0,0,0,30
+access,rich,% of cash,percentage points,32.25,31.44,-0.81,-2.5,-1.01,-0.61,0,0,30
+access,toolMonths,tool-months,tool-months,636.0,648.0,12.0,1.89,12.0,12.0,30,0,0
+access,joblessMonths,person-months,person-months,52671.87,53094.67,422.8,0.8,54.0,742.0,30,0,0
+access,food,person-months,person-months,633118.8,627079.87,-6038.93,-0.95,-33923.0,8333.0,11,0,19
+access,health,person-months,person-months,28932.33,28498.53,-433.8,-1.5,-1709.0,724.0,6,0,24
+access,safety,incidents,incidents,25172.57,24385.2,-787.37,-3.13,-871.0,-722.0,0,0,30
+access,low,people,people,3012.47,1917.23,-1095.23,-36.36,-2055.0,-142.0,0,0,30
+access,trust,points out of 100,points out of 100,75.79,76.16,0.37,0.49,0.33,0.42,30,0,0
+training,users,people,people,7652.53,7652.53,0.0,0.0,0.0,0.0,0,30,0
+training,trained,people,people,7552.33,7652.53,100.2,1.33,73.0,124.0,30,0,0
+training,tools,tools,tools,4.0,4.0,0.0,0.0,0.0,0.0,0,30,0
+training,goods,output units,output units,3218577.93,3220490.03,1912.1,0.06,-2839.0,5655.0,21,0,9
+training,consumed,2026 coins,2026 coins,2901535.5,2903195.37,1659.87,0.06,-3483.0,5252.0,21,0,9
+training,unemployed,people,people,111.87,111.13,-0.73,-0.66,-24.0,18.0,14,1,15
+training,prices,index points,index points,119.21,119.21,-0.0,-0.0,-0.56,0.51,14,0,16
+training,wage,coins/worker/month,coins/worker/month,1.4,1.4,0.0,0.02,-0.0,0.01,15,5,10
+training,rentGap,people,people,0.0,0.1,0.1,,0.0,1.0,3,27,0
+training,taxRevenue,coins,coins,924928.87,925052.53,123.67,0.01,-737.0,883.0,19,0,11
+training,investment,coins,coins,148559.8,148376.57,-183.23,-0.12,-1483.0,1340.0,8,0,22
+training,rich,% of cash,percentage points,31.44,31.47,0.03,0.1,-0.23,0.46,18,1,11
+training,toolMonths,tool-months,tool-months,648.0,648.0,0.0,0.0,0.0,0.0,0,30,0
+training,joblessMonths,person-months,person-months,53094.67,53112.2,17.53,0.03,-241.0,288.0,16,0,14
+training,food,person-months,person-months,627079.87,625429.83,-1650.03,-0.26,-19097.0,18041.0,12,0,18
+training,health,person-months,person-months,28498.53,28723.47,224.93,0.79,-381.0,971.0,21,0,9
+training,safety,incidents,incidents,24385.2,24372.43,-12.77,-0.05,-29.0,13.0,3,1,26
+training,low,people,people,1917.23,1857.8,-59.43,-3.1,-634.0,619.0,10,0,20
+training,trust,points out of 100,points out of 100,76.16,76.17,0.01,0.01,-0.05,0.05,16,5,9
+innovation,users,people,people,7652.53,7652.53,0.0,0.0,0.0,0.0,0,30,0
+innovation,trained,people,people,7552.33,7552.33,0.0,0.0,0.0,0.0,0,30,0
+innovation,tools,tools,tools,4.0,4.0,0.0,0.0,0.0,0.0,0,30,0
+innovation,goods,output units,output units,3218577.93,3308290.33,89712.4,2.79,81133.0,99286.0,30,0,0
+innovation,consumed,2026 coins,2026 coins,2901535.5,2980639.63,79104.13,2.73,72163.0,87465.0,30,0,0
+innovation,unemployed,people,people,111.87,112.67,0.8,0.72,-18.0,19.0,14,0,16
+innovation,prices,index points,index points,119.21,119.5,0.28,0.24,-0.4,1.14,23,0,7
+innovation,wage,coins/worker/month,coins/worker/month,1.4,1.4,-0.0,-0.27,-0.01,0.0,2,2,26
+innovation,rentGap,people,people,0.0,0.0,0.0,,0.0,0.0,0,30,0
+innovation,taxRevenue,coins,coins,924928.87,933839.23,8910.37,0.96,7902.0,10332.0,30,0,0
+innovation,investment,coins,coins,148559.8,142580.8,-5979.0,-4.02,-7790.0,-4016.0,0,0,30
+innovation,rich,% of cash,percentage points,31.44,31.33,-0.11,-0.36,-0.37,0.09,5,3,22
+innovation,toolMonths,tool-months,tool-months,648.0,780.0,132.0,20.37,132.0,132.0,30,0,0
+innovation,joblessMonths,person-months,person-months,53094.67,53701.6,606.93,1.14,109.0,967.0,30,0,0
+innovation,food,person-months,person-months,627079.87,587274.17,-39805.7,-6.35,-66700.0,-15906.0,0,0,30
+innovation,health,person-months,person-months,28498.53,26721.5,-1777.03,-6.24,-4011.0,66.0,1,0,29
+innovation,safety,incidents,incidents,24385.2,22554.13,-1831.07,-7.51,-1934.0,-1739.0,0,0,30
+innovation,low,people,people,1917.23,2019.3,102.07,5.32,-28.0,691.0,25,0,5
+innovation,trust,points out of 100,points out of 100,76.16,76.7,0.54,0.7,0.48,0.6,30,0,0

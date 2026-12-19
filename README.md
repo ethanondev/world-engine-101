@@ -1,60 +1,58 @@
-# Project US World Engine
+# Project Level Up
 
-**What changes when more people use AI at work?** This open-source simulation follows 100 fictional workers in a New York–inspired city from 2026 through 2050.
+[Run the free simulation](https://projectlevelup.pages.dev/) · [References and methods](https://projectlevelup.pages.dev/#references) · [Audit](AUDIT.md)
 
-[Download the code](https://github.com/ethanondev/world-engine-101/archive/refs/heads/main.zip), unzip it and open `index.html`. Choose an experiment, adjust **Factors**, then select **Run to 2050**. No installation or API key is required.
+**What happens to household spending, work and production when AI adoption changes?** Run two versions of the same fictional city from January 2026 to January 2050. Open `index.html` locally. Choose a question, select **Run to 2050**, then **Compare cities**. Select any row for its definition. No API key or installation is needed to play.
 
-## Results under the default assumptions
+## Run your own experiment
 
-Each experiment uses 30 pairs with matching residents and random draws. Only the tested condition changes. Goods are cumulative game units. User shares are January 2050 averages.
+Open **Factors**. Type values or use the sliders. **Done** applies them to both cities and restarts at January 2026. The selected experiment determines which AI condition differs. **Reset** preserves factors. Use **Restore defaults** and **Done** to reproduce the tables. The figures in References describe defaults only.
 
-Each city starts with 100 residents. The annual rate applies to people who do not use AI yet. Starting counts stay visible as the live counts change.
+Under **Labor market**, set the starting unemployment share, monthly base job loss, monthly chance of searching and maximum jobs per sector per month. Try starting at 5% unemployment and lowering search from 40% to 20%. Compare 30 pairs for each setting and save both CSVs. Keep every other factor fixed to isolate the search change.
 
-| Experiment | City | AI users in 2026 | Annual rate per nonuser |
-| --- | --- | ---: | ---: |
-| Adoption | US baseline | 35 | 4.17% |
-| Adoption | Faster adoption | 35 | 5.32% |
-| AI access | No AI | 0 | 0% |
-| AI access | AI access | 35 | 4.17% |
-| Adaptation | 12-month training | 35 | 4.17% |
-| Adaptation | Instant training | 35 | 4.17% |
-| Innovation | Standard research | 35 | 4.17% |
-| Innovation | AI-assisted research | 35 | 4.17% |
+| Assumption | Default | Allowed range |
+| --- | ---: | ---: |
+| Initially without work | 0% of 10,000 people | 0–100% |
+| Base job loss | 0.6% per employed person per month | 0–100% |
+| Chance to try a random sector | 40% per jobless person per month | 0–100% |
+| Hiring cap | 80 openings per sector per month | 0–10,000 |
 
-- **Adoption** — US baseline reached 76.20% AI use. Faster adoption reached 82.77% and produced 0.16% more goods.
-- **AI access** — AI access produced 1.93% more goods than No AI.
-- **Adaptation** — Instant training produced 0.04% more goods than 12-month training.
-- **Innovation** — AI-assisted research produced 2.44% more goods and recorded 6.30% fewer thefts than Standard research as tools arrived sooner.
+The model treats every resident as part of the labor force. Overstaffing and low reserves can add up to 3 and 8 percentage points respectively to monthly separation risk, capped in effect at 100%. The hiring rule allows a 12-job buffer above target staffing, constrained by available cash and the cap. No vacancy guarantees a hire. A person may start work in any sector without a retraining delay.
 
-The adoption gap averaged **6.57 percentage points**, or **8.62% more users relative to the US baseline**. It ranged from 2 to 12 people. This compares two simulated cities in the same year. The range captures random variation only. The rules shape the outcomes, so these results cannot predict 2050 or establish real AI effects.
+The chart counts people after hiring. The jobless-month measure counts people missing payroll before hiring. In the default baseline replay in December 2049, 178 people missed payroll and 68 then found work. The January 2050 chart shows 110 people without a job, or 1.10%. This low rate emerges from the rules. It is not calibrated to US unemployment.
 
-## What we measured
+## What happened under the defaults
 
-The [Real-Time Population Survey on FRED](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWWORK) asks employed US adults aged 18–64 about generative AI at work in the previous week.
+Each row compares the second city with the first. Both cities have 10,000 residents. We used the same 30 seeds for each experiment. Questions are exploratory and were refined after earlier runs. These are model outcomes. The simulation cannot establish the effects of AI in the real economy.
 
-| Q3 2024 | Q3 2025 | Q2 2026 | Q3 2026 |
-| --- | --- | --- | --- |
-| 28.19% | 32.01% | 39.23% | 34.84% |
+| Question | First city → second city | Average result | Pairs where the second city was higher |
+| --- | --- | --- | ---: |
+| Does faster adoption raise purchases at constant prices? | 4.17% → 5.32% annual adoption | +0.13%, or 3,840 more coins at 2026 prices | 30/30 |
+| Does AI access raise output? | No AI → AI access | +1.68%, or 53,221 more output units | 30/30 |
+| Does instant training reduce time out of work? | 12 months → instant | Mixed, averaging 17.53 **more** jobless person-months | 16/30 |
+| Does a research bonus bring tools into use sooner? | Standard → AI-assisted research | 132 more tool months, both finish with four tools | 30/30 |
 
-The latest available year gained **2.83 percentage points** (+8.85% relative). The latest quarter fell **4.39 points**.
+Adoption reached 76.53% versus 82.51%, a gap of 5.98 percentage points or about 598 people. The gap ranged from 536 to 644 people. One resident represents 0.01 percentage points. The 7.82% relative increase uses the baseline user count as its denominator. A single replay uses seed 1, so its numbers differ from the means.
 
-- **Starting users** — Round 34.84% to 35 residents, all initially trained wherever AI is available.
-- **Annual chances** — Divide the annual change by the previous nonuser share. With unrounded values, 2025–26 implies 4.17% and 2024–25 implies 5.32%. Neither is a directly observed probability. Nobody quits in the model, so it cannot reproduce the quarterly decline. We hold each pace fixed for 24 years.
-- **Work** — [Reported time savings](https://fred.stlouisfed.org/data/RPSGENAITSALL) were 2.08% of work hours in Q3 2026. Assuming equal hours, 2.08 ÷ 34.84 suggests about 6% saved per user. We assume half becomes output, giving a 3% bonus after training. Source for both series: Bick, Blandin and Deming, [The Rapid Adoption of Generative AI](https://doi.org/10.1287/mnsc.2025.02523).
+## Data and assumptions
 
-## What we programmed
+- **Baseline.** The [US Real-Time Population Survey](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWWORK) measures generative AI use at work in the preceding week among employed adults aged 18–64. Q3 estimates were 28.19% in 2024, 32.01% in 2025 and 34.84% in 2026. We use Q3 2026 as a proxy for January 2026. Every city except No AI starts with 3,484 trained users. No AI starts at zero and stays there.
+- **Adoption.** Divide the annual percentage-point change by the previous nonuser percentage. Using unrounded estimates gives a 4.17% annual chance per nonuser for 2025–26 and 5.32% for 2024–25. These are implied chances. Weekly use fell from 39.23% to 34.84% in Q2–Q3 2026. Our model rules out quitting, even between jobs. Only the adoption comparison varies the positive rate by default.
+- **Work.** [Reported time savings](https://fred.stlouisfed.org/data/RPSGENAITSALL) were 2.08% of total work hours in Q3 2026. Equal hours and converting half the estimated saving per user into output imply roughly 3% extra output after training. Both assumptions are speculative. Source for both series is Bick, Blandin and Deming, [The Rapid Adoption of Generative AI](https://doi.org/10.1287/mnsc.2025.02523).
+- **Research.** [OpenAI survey respondents](https://openai.com/index/science-at-the-frontier/) estimated that tasks would take 1.9 times as long without AI. The fourth experiment tests an optimistic 90% maximum research bonus scaled by the trained share. [A randomized access study](https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf) found no rise in completed papers after six months. Neither study establishes the bonus. See **References** for all 13 sources.
 
-- **Population** — Five jobs and 60 lower-, 35 middle- and 5 upper-income residents. Nobody ages or moves away. Nonusers can adopt each January starting in 2027. The last group joins in January 2050 after production ends.
-- **Research** — Only experiment 04 accelerates research in the AI-assisted research city, in proportion to the trained share. [OpenAI scientists surveyed](https://openai.com/index/science-at-the-frontier/) estimated their tasks would take 1.9 times as long without AI. Applying that to all research is an optimistic stress test. An [Anthropic study](https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf) found no increase in completed papers at six months.
-- **City** — Research unlocks kitchens, triage, theft alerts and robots at 2.5, 5.5, 9 and 13 points. Residents seek food at 50% hunger. Ten start ill in 2026 and 2031. Contact spreads illness. Hunger, illness and theft reduce output. AI confers no automatic promotion, crime or recovery effect.
-- **Budget and trust** — A 25% tax funds care (30%), patrols (15%), research (20%) and transfers (35%). Each January, the trust score keeps 85% of its old value and takes 15% from a target shaped by transfers, theft and heavy patrols. It starts at 70/100. Matching inputs can produce identical trust. This fictional score is separate from survey measures of trust in AI.
+## How the economy works
 
-**References** inside the app explains all 13 sources reviewed December 19, 2026, including OpenAI, Anthropic, Microsoft, Google DeepMind, the US Census Bureau and UK government studies.
+- Each person starts with 10 coins. Each of five businesses starts with 8,000. Monthly transactions move 140,000 coins between households and firms. Residents change jobs, receive pay and dividends, pay wage tax, rent housing and buy goods. Cash balances cannot fund purchases beyond their value.
+- Sector inventories and demand affect hiring and prices. Businesses under pressure lay off staff. Equipment raises productivity and depreciates 2% monthly. Firms outside manufacturing spend 4% of cash above 6,500 on equipment if supply allows. Workers receive 40% of productivity gains through the pay formula before any cash constraint.
+- Wage tax is 25%. The city budgets 30% of receipts for care, 15% for patrols and 20% for research. Remaining money and unfilled orders become equal transfers. Services affect illness, theft and innovation. Trust updates annually using 85% of its previous value and 15% of a target driven by real transfers, thefts and intense policing.
+- The map shows one of 100 districts. The counter is unsold food packs in local carts. Each district starts with 204 packs. A pack costs the current food price and reduces hunger by 43 points, or 46 with smart kitchens. Illness spreads locally. Ten residents per district start ill in 2026 and 2031.
+- The 288 months of production end in December 2049. New adoption happens each January starting in 2027. January 2050 adopters count toward use but have produced no AI-assisted output yet. Purchases are valued at starting prices. Output includes unsold goods. The price index weights sectors equally.
 
-## Change it and check it
+## Limits and reproduction
 
-Choose **Compare cities** for both outcomes. Replay keeps your selected city and settings and restores the original map. Only your theme is stored. No play sessions are logged. **Compare 30 pairs** computes a separate batch in memory.
+The population is fixed. One firm represents each sector. There is no credit, monetary policy, trade, migration, demographic change or competing firm within a sector. Initial skills, ownership, budgets, wages, illnesses, class thresholds and prices are invented. Results depend on these choices. Seed ranges exclude model uncertainty. Higher simulated output alone cannot establish a welfare gain.
 
-Change defaults in [model.js](model.js) or city rules in [engine.js](engine.js). With Node installed, run `node test.cjs rerun.csv --all` and compare with [the 240 published rows](results.csv). Seeds 1–30 reproduce the paired random draws.
+**Reset** clears added carts. **Compare 30 pairs** uses the original map and current factors. Close it to stop calculation. Only theme preference persists. With Node installed, run `node test.cjs rerun.csv --all` and compare with [results.csv](results.csv). See [the audit](AUDIT.md) and [all 76 comparisons](comparisons.csv). Model settings are in [model.js](model.js), the economy in [economy.js](economy.js) and monthly rules in [engine.js](engine.js).
 
 [MIT license](LICENSE). Source publications retain their own rights.

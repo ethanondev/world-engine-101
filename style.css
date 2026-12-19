@@ -310,3 +310,102 @@ h1 small,.refBrand small{vertical-align:middle;margin:0;padding:2px 6px;font-siz
  #switch button{padding:6px}
  #compareView{padding:6px}
 }
+
+.districtBar{display:grid;gap:2px;font-size:12px;font-weight:600;color:var(--muted);text-align:center;flex-shrink:0}
+.districtBar select{font-size:13px;padding:4px;color:var(--ink)}
+.food{white-space:nowrap}
+@media(min-width:681px){
+ .toolbar{padding:7px 14px}
+ #tip{font-size:13px;max-width:230px}
+}
+@media(max-width:680px){
+ .districtBar{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px}
+}
+@media(max-width:380px){
+ #metrics button{font-size:12px;padding-inline:4px}
+}
+.city{overflow:visible;min-width:0}
+.mapPanel{overflow:hidden}
+.economy{margin-top:18px;padding:18px}
+.economy p,.economy details,#income,#marketTitle{font-size:13px}
+.economy .heading{flex-wrap:wrap}
+#marketTitle,#inflation,#money{font-weight:700}
+.trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.trends div{background:#36aa9518;border-radius:10px;padding:12px;color:#126d65}
+.trends div:nth-child(2){background:#de904218;color:#96520c}
+.trends div:nth-child(3){background:#6b74eb15;color:#454faf}
+.dark .trends div{color:#70e1cc}
+.dark .trends div:nth-child(2){color:#ffc67a}
+.dark .trends div:nth-child(3){color:#b4bdff}
+.trends span,.trends small{font-size:13px;color:var(--muted)}
+.trends span{font-weight:700}
+.trends b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.trends svg{display:block;width:100%;margin:10px 0}
+.economy h3{font-size:16px;margin:18px 0 4px}
+.tableWrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:7px 4px;border-bottom:1px solid #8c90b44d;white-space:nowrap}
+th:first-child{text-align:left}
+thead th{color:var(--muted);font-size:13px}
+#metrics b{font-size:13px;white-space:nowrap}
+#metrics button,.columnHeads{grid-template-columns:minmax(0,1fr) 27% 27%}
+#metrics button{padding:6px}
+#metrics button:nth-child(12),#metrics button:nth-child(16){border-top:1px solid #8c90b44d}
+#summary{align-self:start}
+aside{align-self:start;grid-template-rows:auto auto auto}
+@media(max-width:960px){
+ .city{display:contents}
+ .mapPanel{order:0}
+ aside{order:1;align-items:start}
+ .economy{order:2;margin:0}
+ .lab{grid-column:1}
+ .summary{grid-column:2;grid-row:1/3}
+ .inspect{grid-column:1}
+}
+@media(max-width:680px){
+ .summary{grid-column:1;grid-row:auto}
+ .economy{padding:12px}
+ .trends{gap:4px}
+ .trends div{padding:6px}
+ .trends span,.trends small{font-size:10px}
+ .trends b{font-size:17px}
+ .food{font-size:11px}
+ .food canvas{width:18px}
+}
+@media(max-width:380px){
+ .food canvas{display:none}
+ .trends span{font-size:9px}
+ #metrics b{font-size:11px}
+}
+@media(max-width:520px){
+ .trends span{display:flex;align-items:center;min-height:30px}
+ .tableWrap thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .tableWrap table,.tableWrap tbody{display:block}
+ .tableWrap tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .tableWrap th{grid-column:1/-1;border:none;padding:9px 0 0}
+ .tableWrap td{padding:4px 1px;text-align:left;font-size:12px}
+ .tableWrap td::before{display:block;font-size:10px;color:var(--muted)}
+ .tableWrap td:nth-child(2)::before{content:"Jobs"}
+ .tableWrap td:nth-child(3)::before{content:"Base pay"}
+ .tableWrap td:nth-child(4)::before{content:"Price"}
+ .tableWrap td:nth-child(5)::before{content:"Sales"}
+ .tableWrap td:nth-child(6)::before{content:"Cash"}
+}
+#metrics small,th small,.trends em{display:block;color:var(--muted);font:500 11px/1.25 system-ui,sans-serif}
+#metrics button[aria-pressed=true] small{color:inherit}
+#count{font-size:12px}
+#overlay{max-width:95%;text-align:center;white-space:normal;width:max-content}
+.slider{grid-template-columns:120px minmax(0,1fr) 100px}
+.exact{display:flex;gap:3px;align-items:center;font-size:12px}
+.exact input{color:var(--ink);background:var(--paper);font:inherit;font-size:14px;text-align:right;border:1px solid var(--muted);border-radius:6px;padding:3px;height:30px;cursor:text}
+.exact input:invalid{outline:2px solid #d95041}
+@media(max-width:520px){
+ .slider{grid-template-columns:92px minmax(0,1fr) 90px;gap:4px}
+ .trends em{font-size:10px;min-height:26px}
+ .tableWrap td::before{white-space:normal;min-height:28px}
+ .tableWrap td:nth-child(2)::before{content:"Jobs (people)"}
+ .tableWrap td:nth-child(3)::before{content:"Pay (coins/mo)"}
+ .tableWrap td:nth-child(4)::before{content:"Price (coins/unit)"}
+ .tableWrap td:nth-child(5)::before{content:"Sales (coins/mo)"}
+ .tableWrap td:nth-child(6)::before{content:"Cash (coins)"}
+}

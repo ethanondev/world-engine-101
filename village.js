@@ -22,8 +22,8 @@ function drawResident(c,p,x,y,walk){
 }
 // Offset crowded sprites slightly for readability. Contact uses real coordinates.
 let visible=[];
-function layout(w,amount){
-  const positions=w.people.map(p=>{
+function layout(district,amount){
+  const positions=district.people.map(p=>{
     const from=p.prev||p;
     return {p,x:from.x+(p.x-from.x)*amount,y:from.y+(p.y-from.y)*amount};
   });
@@ -44,10 +44,11 @@ function layout(w,amount){
 }
 function renderMap(w,selected,mark,amount){
   settlement(w.level);ctx.drawImage(back,0,0);
-  for(const b of w.sites)cart(ctx,b.x+17,b.y+17,b.stock>0);
+  const district=w.districts[Math.floor(selected/districtSize)];
+  for(const b of district.sites)cart(ctx,b.x+17,b.y+17,b.stock>0);
   const focus=w.people[selected];
-  visible=layout(w,amount);
-  const pos=visible[selected];
+  visible=layout(district,amount);
+  const pos=visible[selected%districtSize];
   ctx.strokeStyle='#543040bb';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
 
   const ordered=[...visible].sort((a,b)=>a.y-b.y);
