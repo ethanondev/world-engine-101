@@ -1,0 +1,57 @@
+// Milestones appear as the simulation reaches their representative year.
+const sources = {
+  origins:['Smithsonian • Homo sapiens','humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens'],
+  human:['Smithsonian • Humans change the world','humanorigins.si.edu/human-characteristics/humans-change-world'],
+  uruk:['The Met • Uruk, the first city','www.metmuseum.org/essays/uruk-the-first-city'],
+  writing:['The Met • The origins of writing','www.metmuseum.org/essays/the-origins-of-writing'],
+  peru:['UNESCO • Caral-Supe','whc.unesco.org/en/list/1269/'],
+  indus:['UNESCO • Moenjodaro','whc.unesco.org/en/list/138/'],
+  silk:['UNESCO • Chang’an–Tianshan corridor','whc.unesco.org/en/list/1442/'],
+  book:['British Library • The Diamond Sutra','idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/'],
+  shona:['UNESCO • Great Zimbabwe','whc.unesco.org/en/list/364/'],
+  pacific:['UNESCO • Nan Madol','whc.unesco.org/en/list/1503/'],
+  press:['Library of Congress • Gutenberg Bible','guides.loc.gov/gutenberg'],
+  exchange:['World History Encyclopedia • Columbian Exchange','www.worldhistory.org/Columbian_Exchange/'],
+  atlantic:['SlaveVoyages • Estimation methods','legacy.slavevoyages.org/blog/methodology-trans-atlantic'],
+  steam:['Science and Industry Museum • Manchester','blog.scienceandindustrymuseum.org.uk/langworthy-brothers/'],
+  charter:['United Nations • UN Charter','www.un.org/en/about-us/un-charter'],
+  moon:['NASA • Apollo 11','www.nasa.gov/mission/apollo-11/'],
+  health:['WHO • Smallpox','www.who.int/emergencies/situations/smallpox'],
+  web:['CERN • The birth of the Web','home.cern/science/computing/the-birth-of-the-web'],
+  chat:['OpenAI • Introducing ChatGPT','openai.com/index/chatgpt/'],
+  itu:['ITU • Facts and Figures, November 2026','www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx'],
+  urban:['HYDE 2025 via Our World in Data • Urban population','ourworldindata.org/grapher/long-term-urban-population-region'],
+  poverty:['Moatsos 2021 via Our World in Data • Historical $1.90 line, 2011 prices','ourworldindata.org/grapher/share-of-population-living-in-extreme-poverty'],
+  power:['World Bank via Our World in Data • Electricity access','ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity'],
+  internet:['ITU via World Bank 2026 and Our World in Data • Internet users','ourworldindata.org/grapher/share-of-individuals-using-the-internet'],
+  bls:['US Bureau of Labor Statistics • Productivity by cycle','www.bls.gov/productivity/charts/long-term-labor-productivity-by-sector-for-selected-periods.htm'],
+  research:['OpenAI • Our plan, 8 June 2026','openai.com/index/built-to-benefit-everyone-our-plan/'],
+  target:['OpenAI • Research acceleration, 6 September 2026','openai.com/index/research-acceleration-view-inside-openai/'],
+  productivity:['Anthropic • Economic primitives, 15 January 2026','www.anthropic.com/research/economic-index-primitives']
+};
+// Representative years for the population overlay. Ranges are sampled once.
+// The early chapters predate the population series.
+const sampleYears = [-298000,-162000,-10000,-3200,-3000,-2500,-150,541,868,1100,1200,1455,1492,1600,1780,1945,1969,1980,1989,2022,2026];
+const chapters=[
+ ['Origins','~300,000 years ago','Africa','Homo sapiens emerges','Our species takes shape in Africa. For many thousands of generations, people live by gathering plants, hunting and scavenging. Fossils give us an approximate date, with no single known birthplace.','origins','savanna'],
+ ['','By 164,000 years ago','Coastal Africa','A meal from the sea','People gather and cook shellfish. The remains of a meal preserve a small piece of a much larger story about how humans learned to live along the coast.','human','coast'],
+ ['Farming','c. 10,000 BCE','Multiple regions','People begin to farm','Over thousands of years, communities start raising animals and cultivating plants. Different crops take root in different places, from squash in Central America to wheat in Southwest Asia.','human','farm'],
+ ['Cities','c. 3200 BCE','Mesopotamia','A city keeps accounts','Uruk grows around monumental mud-brick buildings. Clay tablets record goods such as barley, letting administrators track exchanges beyond what one person can remember.','uruk writing','uruk'],
+ ['','c. 3000 BCE','Peru','A city in the Supe Valley','At Caral, builders raise stepped structures and sink circular plazas into the ground. Large public works also take shape far from the river valleys of Asia.','peru','peru'],
+ ['','3rd millennium BCE','Indus Valley','Streets follow a plan','At Moenjodaro, builders organize brick homes along a grid of streets. The layout preserves evidence of coordination across a whole settlement.','indus','city'],
+ ['Exchange','2nd century BCE','Central Asia','Caravans connect cities','Routes between Chang’an and Central Asia develop over centuries. Merchants, pilgrims and travelers carry goods, beliefs and technical knowledge between communities.','silk','silk'],
+ ['','540–542 CE','Mediterranean','Plague crosses borders','Bubonic plague spreads across parts of Europe, North Africa and the Near East. The death toll remains uncertain. The same connected world that moves goods can also carry disease.','human','port'],
+ ['','868 CE','China','A book bears a date','A printed copy of the Diamond Sutra survives with its date intact. Printing in China predates this scroll, but the inscription gives us a firm point on the timeline.','book','pagoda'],
+ ['','11th–15th centuries','Southern Africa','Great Zimbabwe rises','Shona builders fit stone into imposing walls. Finds of imported beads and ceramics connect the site to long-distance trade.','shona','stone'],
+ ['','1200–1500 CE','Micronesia','An island city takes shape','At Nan Madol, builders use basalt and coral to construct artificial islets. Channels link the ceremonial spaces of the Saudeleur dynasty.','pacific','island'],
+ ['Print','1454–1455','Mainz','A new press in Europe','Johannes Gutenberg and Johann Fust produce a Bible in an edition of perhaps 180 copies. Their press brings movable metal type into European book production.','press','town'],
+ ['','1492 onward','Atlantic world','An ocean changes diets','Sustained contact between the Americas, Europe and Africa moves crops, animals and pathogens across the Atlantic. Introduced diseases devastate Indigenous communities.','exchange','ocean'],
+ ['','16th–19th centuries','Atlantic world','Forced migration','SlaveVoyages estimates that traffickers forced about 12.5 million captive Africans aboard ships bound for the Americas. Surviving voyage records are incomplete.','atlantic','atlantic'],
+ ['Industry','c. 1780 onward','Manchester','The factory city','Manchester grows rapidly as mills concentrate machines and workers. Raw cotton and the labor behind it tie industrial production to trading networks across the Atlantic.','steam','mill'],
+ ['','1945','San Francisco','A charter for peace','Representatives sign the United Nations Charter in June. In October it comes into force, establishing a framework for international cooperation after World War II.','charter','modern'],
+ ['','1969','Earth and Moon','A footprint on the Moon','Apollo 11 lands on the Moon. People on Earth watch humans walk on another world for the first time.','moon','moon'],
+ ['','1980','Worldwide','Smallpox is eradicated','A global campaign combines vaccination with finding and containing outbreaks. In 1980, the World Health Organization declares smallpox eradicated.','health','modern'],
+ ['Digital','1989','CERN','The Web begins','Tim Berners-Lee proposes a way to link documents across computers. The World Wide Web grows from a research problem into a shared publishing system.','web','digital'],
+ ['','2022','Online','Conversational AI','OpenAI releases ChatGPT as a public research preview. People can ask follow-up questions, test its limits and report mistakes through conversation.','chat','digital'],
+ ['Today','2026','Worldwide','A connected majority','The ITU estimates that 6.3 billion people use the internet, up from a revised 6.1 billion in 2025. Around two billion people remain offline. Access is still uneven.','itu','today']
+].map(([era,date,place,title,story,refs,scene],i)=>({year:sampleYears[i],era,date,place,title,story,refs,scene}));
