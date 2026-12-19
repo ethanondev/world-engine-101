@@ -6,8 +6,6 @@
   <title>Project World Engine 101</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <script defer src="history.js"></script>
-  <script defer src="population.js"></script>
   <script defer src="model.js"></script>
   <script defer src="engine.js"></script>
 
@@ -47,98 +45,74 @@
     </div>
     <div class="toolbar">
       <span class="food"><canvas width="18" height="14" id="berryIcon" aria-hidden="true"></canvas><b id="food"></b></span>
-      <span id="tip" role="status">Click a person or plant berries on grass.</span>
+      <span id="tip" role="status">Click someone to inspect their AI use.</span>
       <button id="step">+1 year</button>
       <button id="factors" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 15h16"/><circle cx="6" cy="5" r="3" fill="#fff"/><circle cx="14" cy="15" r="3" fill="#fff"/></svg>Factors</button>
     </div>
   </section>
   <aside>
+    <section class="panel lab">
+      <div class="heading"><select id="test" aria-label="Research question. Changing this restarts both islands."><option value="adoption">AI adoption</option><option value="access">AI vs. no AI</option><option value="training">Time to adapt</option><option value="innovation">Innovation</option></select><span id="count">100 people</span></div>
+      <h2 id="question"></h2>
+      <p class="sub" id="intro"></p>
+      <div id="switch"><button id="armA"></button><button id="armB"></button></div>
+      <button id="compare">Run to 2036 →</button>
+    </section>
     <section class="panel summary">
-      <div class="heading"><h2 id="viewTitle">Your island</h2><span id="count">100 people</span></div>
-      <div id="metrics"></div>
-      <details class="guide"><summary>Island stats explained</summary><p>Well and ill count residents by health. Hungry counts everyone at 50% hunger or higher, including anyone who is ill. Goods measure total production in the last completed turn.</p></details>
-      <div class="line"><label for="lens">Highlight</label><select id="lens"></select></div>
+      <div class="heading"><h2 id="viewTitle">Outcomes</h2><span id="runLabel"></span></div>
+      <div class="columnHeads" aria-hidden="true"><span>Choose a measure</span><b>A</b><b>B</b></div>
+      <div id="metrics" aria-label="Compare outcomes"></div>
       <p id="key"></p>
+      <details id="spread"><summary>Compare 30 runs</summary>
+        <p id="range"></p>
+        <button id="save">Save 30 pairs as CSV</button>
+      </details>
     </section>
     <section class="panel inspect">
       <div class="line"><canvas id="avatar" width="21" height="21" aria-hidden="true"></canvas><div class="who"><select id="resident" aria-label="Inspect resident"></select><p id="job"></p></div></div>
       <div class="line"><strong id="task"></strong><span id="health"></span></div>
       <div class="line"><label for="hunger">Hunger</label><meter min="0" max="100" id="hunger"></meter><b id="pct"></b></div>
-      <div id="wallet"></div>
-    </section>
-    <section class="panel lab">
-      <h2>Try an experiment</h2>
-      <p id="intro">Would fewer people get sick if we spent more on health?</p>
-      <div id="switch" hidden><button id="armA"></button><button id="armB"></button></div>
-      <button id="compare">Compare two islands →</button>
-    </section>
-    <section id="calendar" class="panel" hidden>
-      <div class="heading"><h2 id="historyYear"></h2><button id="today">Back to island</button></div>
-      <p class="sub">History runs separately. Your island is paused.</p>
-      <input id="timebar" aria-label="Explore a historical year" type="range" min="0">
-      <strong id="event"></strong><p id="story"></p>
+      <div id="wallet"></div><p id="personal"></p>
     </section>
   </aside>
-  <section id="trial" class="panel strip" hidden>
-    <div class="heading"><h2 id="progress"></h2><button id="finish">Finish 10 years</button></div>
-    <p>Switch islands to inspect either run. Everything except the health budget and remaining transfers starts identical.</p>
-    <div id="arms"><button id="a"></button><button id="b"></button></div>
-    <p id="outcome"></p>
-    <div class="line"><label for="seed">Paired run <select id="seed"></select></label><button id="again">Replay</button><button id="save">Save CSV ↓</button></div>
-  </section>
 </main>
 <footer>
-  <button id="begin">Explore history</button>
+  <span>Simulated scenarios · 2026–2036</span>
   <button id="photo">Save image</button>
   <a href="https://github.com/ethanondev/world-engine-101" target="_blank" rel="noreferrer">GitHub ↗</a>
 </footer>
 <dialog id="settings" aria-labelledby="settingsTitle">
   <div class="heading"><h2 id="settingsTitle">Factors</h2><button id="done">Done</button></div>
-  <div class="segments" role="group" aria-label="Factor group">
-    <button id="budgetTab" aria-controls="policy" aria-pressed="true">Island policy</button>
-    <button id="futureTab" aria-controls="projection" aria-pressed="false">Future scenarios</button>
-  </div>
-  <section id="policy">
-    <p class="sub">Set the tax rate, then divide the revenue. If you go over 100%, the other services give up a proportional share.</p>
-    <div id="taxes"></div><p id="grant"></p>
-    <div class="line"><p id="tech"></p><button id="shock">Start outbreak</button></div>
-    <details><summary>Island rules</summary><p>Each person seeks the closest stocked bush at 50% hunger. Growers replenish supplies. A missed meal can reduce output. Illness spreads only through nearby contacts. A sick resident moves more slowly and produces 45% of normal output.</p>
-    <p>Tax revenue pays for care, policing, research and equal transfers. Moving a slider past the available budget reduces other allocations proportionally. Policing deters theft. High patrol spending lowers trust. Research improves productivity and can unlock vaccines. Income groups emerge at farming and change with illness, hunger and investment.</p>
-    <p>These are fictional mechanics. The same 100 residents persist through all eras as representatives. Before farming, interpret taxes as pooling and policing as group safety. No one dies or ages. A turn has 12 activity steps.</p></details>
-  </section>
-  <section id="projection" hidden>
-    <div class="heading"><label for="scenario">Adoption scenario</label><select id="scenario" aria-label="Scenario"></select></div>
-    <div id="assumptions"></div><p id="case"></p>
-    <p class="sub">Faster connectivity boosts island research after 2026. AI use and the US index are hypothetical. The index stops at 2036.</p>
-  </section>
+  <p class="sub">Changing a factor restarts both islands in 2026. The selected question determines what differs.</p>
+  <div id="assumptions"></div>
+  <details><summary>Island policy</summary>
+    <p>Public services share tax revenue. Raising one budget can reduce the others. The rest goes back to residents.</p>
+    <div id="taxes"></div>
+  </details>
+  <div class="line"><label for="seed">Run <select id="seed"></select></label><button id="restore">Restore defaults</button></div>
 </dialog>
 </div>
 <div id="referencePage" role="main" hidden aria-labelledby="refTitle">
   <header role="presentation"><strong class="refBrand">Project World Engine <small>101</small></strong><button id="close">← Back to island</button></header>
-  <h1 id="refTitle" tabindex="-1">References</h1>
-  <p id="refIntro">Explore the evidence behind the historical milestones and the assumptions behind the simulation. External links open only when selected.</p>
-  <nav class="refNav" aria-label="Reference sections">
-    <a href="#history">Milestones</a><a href="#data">World data</a><a href="#scenarios">Future scenarios</a><a href="#methods">Methods</a>
-  </nav>
-  <div id="references"></div>
+  <h1 id="refTitle" tabindex="-1">References &amp; methods</h1>
+  <p id="refIntro">The internet estimate sets the starting point. AI adoption rates, learning times and effects on society are invented for this experiment.</p>
+  <section id="references" class="panel bibliography">
+    <h2>Evidence and context</h2>
+    <article><span>01</span><a href="https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx" target="_blank" rel="noreferrer">ITU · Facts and Figures 2026 ↗</a><p>The model starts with 76 online residents. The change from 74% to 76% motivates closing 2/26, or 7.7%, of the remaining gap each year. Extending this trend is speculative.</p></article>
+    <article><span>02</span><a href="https://openai.com/index/built-to-benefit-everyone-our-plan/" target="_blank" rel="noreferrer">OpenAI · Our plan ↗</a><p>OpenAI’s outlook on AI-assisted research motivates testing whether more trained users could accelerate innovation.</p></article>
+    <article><span>03</span><a href="https://openai.com/index/research-acceleration-view-inside-openai/" target="_blank" rel="noreferrer">OpenAI · Research acceleration ↗</a><p>OpenAI described March 2028 as a goal for an automated AI researcher. This goal sets no deadline for anyone on the island.</p></article>
+    <article><span>04</span><a href="https://www.anthropic.com/research/economic-index-primitives" target="_blank" rel="noreferrer">Anthropic · Economic primitives ↗</a><p>Anthropic modeled potential US productivity gains under widespread AI use. Its conditional estimates motivate testing productivity separately from adoption. The island’s work bonus is our assumption.</p></article>
+  </section>
   <section id="methods" class="panel bibliography">
-    <h2>Methods &amp; limitations</h2>
-  <h3>Outbreak test</h3>
-  <p>Both arms clone the default 2026 island, including positions, cash, technology and food. The same ten people start ill within each pair. Each random draw uses a seed, date, person and purpose. A and B apply 10% and 50% of tax receipts to health. Remaining transfers fall from 55% to 15%. Tax is 25%, policing 15% and research 20% in both.</p>
-  <p>More care directly increases the simulated recovery chance and reduces transmission. We count unique people ever ill, including the first ten. Sick months count residents ill at each month's start. Goods are cumulative output before tax, in game units. These synthetic outcomes cannot establish real-world policy effects.</p>
-  <h3>World data</h3>
-  <p>World data highlights represent one percentage point per resident. Only the counts come from the data. Individual assignments are illustrative. The overlay is independent of simulated illness, work and social class. Shares round to whole people. A tiny positive share can round to zero.</p>
-  <p>We use the World rows of the four linked Our World in Data series. Urbanization uses HYDE reconstructions. Extreme poverty uses the historical $1.90 line at 2011 international prices, with reconstructions before 1981 and survey evidence later. It ends in 2018. Electricity measures access. Internet measures use, with 2025 and 2026 taken from the ITU’s November 2026 update. We interpolate missing interior years linearly and leave other gaps unknown.</p>
-  <p>Dates for long periods are representative. Milestones remain visible until the next event. The island is an illustration. The game rules and resident names are fictional. Your island starts in 2026. Explore history runs on a separate copy with compressed steps in deep history and single years from 1800. Historical societies did not all follow the same path.</p>
-  <h3>What might change?</h3>
-  <p><b>OpenAI, June and September 2026.</b> OpenAI expected AI doing AI research to set the pace of progress within a few years. March 2028 was its goal for an automated AI researcher. We use 2028 as the fast case for diffusion and productivity gains. Neither the timing of adoption nor any global percentage is an OpenAI prediction.</p>
-
-  <p><b>Anthropic, January 2026.</b> Its widespread-adoption exercise estimated an extra 1.0 percentage point of yearly US productivity growth from API data and 1.2 from Claude.ai after adjustment for task success. These estimates are conditional on assumptions about adoption and time savings.</p>
-  <p>US output per hour starts at 100 in 2026. The preview shows 2036 until you enter a future year. We repeat BLS nonfarm business productivity growth of 1.5% per year from Q4 2007 to Q4 2019. From the chosen year through 2036 we add each estimate times the realized fraction. This omits costs and possible harms. The range compares samples, not probabilities. These are index points, never people.</p>
-
-  <p><b>Global technology scenarios.</b> Internet use rose from an estimated 74% in 2025 to 76% in 2026. That closed 2 of 26 remaining points, about 7.7%. We vary the share of the remaining gap closed each year. Connectivity can stall in this model but cannot fall. A one-year trend could easily break.</p>
-  <p>AI users = online share × assumed fraction using AI among people online. Each year from the chosen start, a fraction of remaining online nonusers adopts AI. The starting share and rates are invented and adjustable. The US productivity input affects only the separate index. Working-age surveys use a different denominator. We assume online AI only. The three future presets are stress tests, with no assigned probabilities. They vary the share of the offline gap closed each year (3%, 7.7% or 12%), the start of AI gains (2034, 2030 or 2028) and the adoption rate (3%, 8% or 15%).</p>
-
+    <h2>How the experiment works</h2>
+    <p>Both worlds start in January 2026 with 100 fictional residents. Each represents one percentage point. Where AI is available, fifteen already use AI and have completed training. Each January through 2036, new connections are added and online nonusers get a chance to adopt. No one stops using AI. January 2036 is the final snapshot, after ten years of work.</p>
+    <p>Each pair shares the same residents and random draws for each person, date and event. Annual adoption chances default to 8% and 15%. In the adoption test, swapping rates swaps results. Other tests use the A rate wherever AI is available and change only AI availability, training time or the research boost. Changing questions restarts both islands. The 30-run range shows the smallest and largest paired differences across seeds 1–30, with no probabilities assigned to assumptions.</p>
+    <h3>Rules behind the outcomes</h3>
+    <p>Training reduces a user’s output by 12%. After training, the work bonus applies and promotion chances rise. Trained residents speed up research. At 2.5, 5.5, 9 and 13 research points, the island unlocks crop sensors, clinic triage, theft alerts and workshop robots in order. Robots raise output by 12%.</p>
+    <p>Trained growers improve meals. Crop sensors also increase food supply. A hungry person seeks berries at 50% hunger. Ten residents fall ill in each of 2026 and 2031. Trained medics and triage help recovery. Local contact spreads illness.</p>
+    <p>We assume more skilled AI users create more opportunities for theft. Policing and theft alerts deter it. Theft and excessive patrols lower trust. Income groups change with skill, research funding, transfers, hunger and illness. No one dies or ages.</p>
+    <p>Goods, thefts, sick months and hungry months accumulate from the start. One resident affected for one month counts once. The other rows describe the current state. Clicking grass plants the same bush in both runs. The 30-run comparison always uses the original terrain.</p>
+    <p>These results describe the rules we chose. They cannot establish real effects of AI or predict the world in 2036.</p>
   </section>
 </div>
 </body>

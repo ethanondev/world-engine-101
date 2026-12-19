@@ -11,11 +11,10 @@ const frames=costumes.map((_,i)=>[0,1,2].map(k=>{
   const el=tile(16,18);sprite(el.getContext('2d'),i,8,18,1,k);return el;
 }));
 let stage=-1;
-function settlement(year){
-  const next=year<-10000?0:year<-3200?1:year<1800?2:year<1989?3:year<2027?4:5;
-  if(next===stage)return;
-  stage=next;
-  landscape(ground.getContext('2d'),stage);
+function settlement(level){
+  if(level===stage)return;
+  stage=level;
+  landscape(ground.getContext('2d'));
   const c=back.getContext('2d');
   c.imageSmoothingEnabled=false;c.drawImage(ground,0,0,704,528);
   const dot=(...a)=>box(c,...a);
@@ -42,17 +41,17 @@ function settlement(year){
       dot('#c7ed44',a-1,b-2,3,3);dot('#ffe342',a+3,b-3,3,3);
     }
   }
-  if(stage>0){plot(192,349);plot(438,357);house(258,160,'#ffe29d','#cb7040')}
-  if(stage>=2){house(450,159,'#f8edbd','#488abb',stage>=3);house(145,213,'#ffe9be','#bd5536')}
-  if(stage>=3){house(552,212,'#f3d5b7','#7461ae');house(346,420,'#ffd880','#b4542d')}
-  if(stage>=4){
+  {plot(192,349);plot(438,357);house(258,160,'#ffe29d','#cb7040')}
+  {house(450,159,'#f8edbd','#488abb',true);house(145,213,'#ffe9be','#bd5536')}
+  {house(552,212,'#f3d5b7','#7461ae');house(346,420,'#ffd880','#b4542d')}
+  {
     for(const x of [285,411]){
       dot(ink,x-12,111,24,45);dot('#6592ab',x-10,113,20,41);dot('#9ecbdd',x-10,113,15,41);
       for(let i=0;i<4;i++)for(let j=0;j<3;j++)dot('#386484',x-8+j*6,117+i*9,4,6);
       dot(ink,x-1,101,2,10);dot('#ff7d3d',x-2,99,4,3);
     }
   }
-  if(stage===5)for(const x of [282,399]){
+  if(stage>=1)for(const x of [282,399]){
     dot(ink,x,395,36,20);
     for(let i=0;i<4;i++)for(let j=0;j<2;j++){dot('#486db8',x+2+i*8,397+j*8,7,7);dot('#77befc',x+2+i*8,397+j*8,7,2)}
   }
@@ -84,7 +83,7 @@ function layout(w,amount){
   return positions;
 }
 function renderMap(w,selected,mark,amount){
-  settlement(yearOf(w));ctx.drawImage(back,0,0);
+  settlement(w.level);ctx.drawImage(back,0,0);
   for(const b of w.sites)berry(ctx,b.x,b.y,b.stock>0);
   const focus=w.people[selected];
   visible=layout(w,amount);
@@ -103,7 +102,7 @@ function renderMap(w,selected,mark,amount){
     }
     const step=Math.floor((p.steps-(1-amount)*(p.travel||0))/3)%4;
     drawResident(ctx,p,x,y,step===1?1:step===3?2:0);
-    if(mark&&mark(p)&&!p.sick){box(ctx,'#27496f',x-4,y-24,8,6);box(ctx,'#3ee1ff',x-3,y-23,6,4)}
+    if(mark&&mark(p)){box(ctx,'#27496f',x-4,y-24,8,6);box(ctx,'#3ee1ff',x-3,y-23,6,4)}
     if(p.sick){
       box(ctx,'white',x+4,y-22,9,9);box(ctx,'#df1935',x+7,y-21,3,7);box(ctx,'#df1935',x+5,y-19,7,3);
     }

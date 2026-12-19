@@ -1,26 +1,32 @@
 # Project World Engine 101
 
-Open index.html in a browser. Your island starts in 2026. Choose +1 year to finish the current year and pause. The moon toggles dark mode. Pause with Space, inspect people on the map or with the resident list, or click open grass to add food. Factors opens the policy and scenario controls. References opens a full page with the evidence behind each input. Both pause the simulation and restore its previous state when you return. Explore history opens a separate copy. Jumping to an earlier year rebuilds only that copy. Back to island restores your run. Save image pauses the world. Everything runs in the browser. No login, service or installation.
+How does faster AI adoption change life for 100 residents by 2036?
 
-## Try the experiment
+Open index.html. No install, account or server is required. Use the moon for dark mode. Click a resident to compare their training status across islands. Click grass to add a berry bush to both. Space pauses or resumes the simulation.
 
-1. Choose Compare two islands. Both islands get the same default 2026 state and the same ten initial cases. You can switch between A and B while both run. Your own island waits unchanged.
-2. In A, health takes 10% of taxes. In B it takes 50%. The remaining transfers fall from 55% to 15%. This tests that funding trade-off. The income tax rate is 25% on both islands.
-3. Watch the red crosses, or choose Finish 10 years. The map shows current illness. The result counts anyone who was ever ill, including the initial ten. Choose another paired run to vary chance events. Save CSV exports both arms of the selected pair.
-4. Return to my island restores your open world. To run a custom test, change its budget and select Start outbreak. Reset returns to defaults. Simulation edits are in memory only. The theme is saved in the browser when available.
+## Try the four questions
 
-## Read the outcome critically
+Choose a question above the results. The paired islands start in January 2026. Run to 2036 finishes ten years. A and B switch the visible island. Choose an outcome for its rule and open Compare 30 runs for variation across seeds. CSV exports use the original terrain and current factors.
 
-The 30 pairs use seeds 1–30. Each random draw depends on seed, time, person and purpose. Every pair starts with a fresh copy of the same 2026 island. Care increases recovery and reduces transmission by design. Sick residents move more slowly and produce less. Results describe these rules and this particular layout. A different budget constraint, contact pattern or rule could change the results.
+| Question | Island A | Island B |
+| --- | --- | --- |
+| AI adoption | 8% annual adoption chance | 15% annual adoption chance |
+| AI vs. no AI | No AI | 15 initial trained users and 8% annual adoption |
+| Time to adapt | New users train for 12 months | New users train instantly |
+| Innovation | No research bonus from AI | Up to 100% more research at full training |
 
-The CSV reports healthPercent as a share of tax revenue, cases as distinct residents ever ill, sickMonths as the sum ill at each month's start, goods as cumulative pre-tax game output and hungryMonths as the sum over 75% hunger each month. Both month measures are counts of person-months. Values are simulated. The game models no real pathogen.
+These are adjustable defaults. Adoption applies to online nonusers. Only the tested factor changes within a pair. Both islands use the same random draws for a given resident, time and event. New users join each January, including the final snapshot. They contribute to work starting the following simulation step. Trained users, health, policing and research affect the economy through assumed rules explained in References.
 
-## Learn by editing
+## Interpret the results
 
-Open engine.js. In move(), change the hunger threshold from 50 to 65. Predict how a longer wait before seeking a berry will change crowding. Reload index.html and run pair 1 again. Compare both illness and hungryMonths. Restore 50 to reproduce the packaged experiment.
+This is a simulation of invented mechanisms. The internet baseline comes from ITU. OpenAI and Anthropic provide research context. Neither supplies the island’s rates or outcomes. Comparing 30 seeds shows sensitivity to random events under fixed assumptions. It cannot validate those assumptions.
 
-- engine.js holds the person-level simulation. Each tick covers one of twelve activity steps. From 1800 there are twelve months per year. Earlier turns compress whole periods.
-- village.js and art.js draw the original island and residents. Small drawing offsets keep crowds legible, while contacts use actual model positions.
-- history.js, population.js and model.js contain the sourced milestones, percentage data and scenarios. Highlights represent shares. The assigned identities are arbitrary. These shares do not measure who really lived or worked on the island.
-- app.js connects controls, references.js builds the references page and card.js saves images. The scenario index is US output per hour, separate from fictional goods or individual AI use.
-- Run node test.cjs to check the model and compare all 30 pairs. An optional output filename writes the data, for example node test.cjs rerun.csv.
+Try setting both adoption rates to 8%. Each pair should match across all nine measures. Then raise B to 15% and check whether output and illness move consistently across runs.
+
+## Code
+
+- model.js defines the experimental conditions, adoption and outcomes.
+- engine.js advances movement, food, health, work, safety and invention by one month per tick.
+- app.js handles the interface. art.js and village.js draw the island. card.js exports the selected result.
+- index.html contains the references and assumptions. references.js handles navigation.
+- Run `node test.cjs` to check all four questions across 30 seeds. An optional output path writes the default adoption results, for example `node test.cjs results.csv`.
