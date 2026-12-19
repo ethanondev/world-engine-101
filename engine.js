@@ -37,11 +37,11 @@ function newWorld(seed=19){
     else pos.y=206+Math.floor(draw(seed,0,id,2)*440);
     return {id,name:first[id]+' '+family[Math.floor(id/20)],job:(id*7+Math.floor(id/5))%5,
       ...pos,goal:point(seed,1,id),hunger:draw(seed,0,id,4)*60,cash:10,
-      sick:false,immune:0,practice:(id*37%100)<15?0:-1,meals:0,band:id%20<12?0:id%20<19?1:2,task:'Exploring',dir:1,steps:0};
+      sick:false,immune:0,practice:(id*37%100)<initialUsers?0:-1,meals:0,band:id%20<12?0:id%20<19?1:2,task:'Exploring',dir:1,steps:0};
   });
   const markets=streets.flatMap((y,j)=>avenues.filter((_,i)=>(i+j)%2===1).map(x=>({x,y,stock:12})));
   return {seed,people,index:0,phase:0,sites:markets,
-    nutrition:43,yearCrime:0,trust:.7,ideas:0,level:0,output:0,crime:0,sickSteps:0,shortages:0};
+    nutrition:43,yearCrime:0,trust:.7,previousTrust:.7,ideas:0,level:0,output:0,crime:0,sickSteps:0,shortages:0};
 }
 function addMarket(w,x,y){
   const a=avenues.find(v=>Math.abs(v-x)<=26),b=streets.find(v=>Math.abs(v-y)<=26);
@@ -79,8 +79,7 @@ function move(w,p,t){
 }
 // Local contact only. New cases cannot pass illness on until the next step.
 function health(w,t,care){
-  const medics=w.people.filter(p=>p.job===3&&skilled(p)&&!p.sick).length;
-  const recovery=.13+.45*care+.008*medics+(w.level>=2?.07:0);
+  const recovery=.13+.45*care+(w.level>=2?.07:0);
   const cases=w.people.filter(p=>p.sick);
   w.sickSteps+=cases.length;
   const infected=[];
@@ -99,7 +98,7 @@ function health(w,t,care){
   for(const p of infected)p.sick=true;
 }
 function tick(w,policy,rate){
-  if(yearOf(w)>=2036)return;
+  if(yearOf(w)>=endYear)return;
   const t=w.index*12+w.phase,tax=policy.tax/100;
   const funded=tax*4;
   const patrol=funded*policy.police/100,research=funded*policy.research/100;
@@ -110,10 +109,10 @@ function tick(w,policy,rate){
   health(w,t,Math.min(1,policy.care/100*funded));
   let goods=0,harvest=0;
   const skill=w.people.filter(skilled).length/100;
-  const risk=(.013+.03*(1-w.trust)+.01*skill)*(w.level>=3?.64:1)/(1+8*patrol);
+  const risk=(.013+.03*(1-w.trust))*(w.level>=3?.64:1)/(1+8*patrol);
   for(const p of w.people){
     const stolen=draw(w.seed,t,p.id,9)<risk;
-    const work=skilled(p)?1+policy.boost/100:p.practice>0?.88:1;
+    const work=skilled(p)?1+policy.boost/100:1;
     const output=work*(w.level>=4?1.12:1)*(p.sick?.45:1)*(p.hunger>75?.55:1)*(stolen?.65:1);
     goods+=output;
     if(p.job===0)harvest+=output;
@@ -134,15 +133,16 @@ function tick(w,policy,rate){
   w.output+=goods;
   if(++w.phase<12)return;
   w.phase=0;w.index++;
+  w.previousTrust=w.trust;
   w.trust=clamp(.85*w.trust+.15*(.7+tax*relief-1.8*Math.max(0,patrol-.32)-.004*w.yearCrime),.1,1);
   w.yearCrime=0;
   w.ideas+=(.16+research*4)*(.65+w.trust*.5)*(1+skill*policy.innovation/100);
   while(w.level<tools.length&&w.ideas>=thresholds[w.level])w.level++;
-  w.nutrition=43+(w.level>=1?3:0)+.25*w.people.filter(p=>p.job===0&&skilled(p)).length;
+  w.nutrition=43+(w.level>=1?3:0);
   for(const p of w.people){
     const r=draw(w.seed,t,p.id,12);
     if(r<.005+.025*(p.hunger>75)+.012*p.sick+.014*p.band)p.band=Math.max(0,p.band-1);
-    else if(r>1-(.003+.025*research+.02*tax*relief+(skilled(p)?.035:0))/(1+2*p.band))p.band=Math.min(2,p.band+1);
+    else if(r>1-(.003+.025*research+.02*tax*relief)/(1+2*p.band))p.band=Math.min(2,p.band+1);
   }
   enroll(w,policy,rate);
 }

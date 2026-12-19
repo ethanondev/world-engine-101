@@ -1,38 +1,49 @@
 # Project World Engine 101
 
-**How does AI use affect a city of 100 people over ten years?** Open `index.html`, pick one of four experiments and click **Run to 2036**. Select any outcome to see its rule. **Compare 30 runs** shows how the answer varies.
+**What changes when more people use AI at work?** This open-source simulation follows 100 fictional workers in a New York–inspired city from 2026 through 2050.
 
-## Simulated results
+[Download the code](https://github.com/ethanondev/world-engine-101/archive/refs/heads/main.zip), unzip it and open `index.html`. Choose an experiment, adjust **Factors**, then select **Run to 2050**. No installation or API key is required.
 
-Each row compares 30 matched pairs of fictional cities. A and B share the same people, events and random draws. Results use the default map. New York inspired the design. These results describe our rules and cannot predict what will happen in New York.
+## Results under the default assumptions
 
-| Experiment | A → B | Average result by January 2036 |
+Each experiment uses 30 pairs with matching residents and random draws. Only the tested condition changes. Goods are cumulative game units. User shares are January 2050 averages.
+
+| Experiment | City A vs. City B | Model result |
 | --- | --- | --- |
-| AI adoption | 8% → 15% yearly chance per nonuser | AI use averaged 64.50% vs. 84.97%. Output was 2.72% higher in B. |
-| AI vs. no AI | No AI → AI available | Output was 8.36% higher in B. Thefts rose 8.39%. |
-| Time to adapt | 12 months → instant training | Output rose 1.58% with the same number of AI users. |
-| Innovation | No AI research bonus → up to double the research | Cities unlocked 3.00 vs. 3.73 tools on average. Output rose 0.18%. |
+| Adoption | 4.17% vs. 5.32% yearly chance per nonuser | 76.20% vs. 82.77% using AI. B produced 0.16% more goods. |
+| AI access | No AI vs. AI available | B produced 1.93% more goods. |
+| Adaptation | 12 months vs. instant training | B produced 0.04% more goods. |
+| Innovation | No AI research boost vs. up to 90% | B produced 2.44% more goods and recorded 6.30% fewer thefts as tools arrived sooner. |
 
-**How to read the gap** — 84.97% minus 64.50% is **20.47 percentage points**. Relative to A, that’s **31.73% more users** using unrounded averages. The gap ranged from 15 to 29 people across pairs. This is a gap between scenarios in the same year. The earlier 17.6-point gap came from the retired model, which limited eligibility to connected residents.
+The adoption gap averaged **6.57 percentage points**, or **8.62% more users relative to A**. It ranged from 2 to 12 people. This compares two simulated cities in the same year. The range captures random variation only. The rules shape the outcomes, so these results cannot predict 2050 or establish real AI effects.
 
-In the adoption test, B produced more goods in all 30 pairs but recorded more hungry months in 8. The range reflects randomness within the model. It cannot tell us whether the rules are realistic.
+## What we measured
+
+The [Real-Time Population Survey on FRED](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWWORK) asks employed US adults aged 18–64 about generative AI at work in the previous week.
+
+| Q3 2024 | Q3 2025 | Q2 2026 | Q3 2026 |
+| --- | --- | --- | --- |
+| 28.19% | 32.01% | 39.23% | 34.84% |
+
+The latest available year gained **2.83 percentage points** (+8.85% relative). The latest quarter fell **4.39 points**.
+
+- **Starting users** — Round 34.84% to 35 residents, all initially trained wherever AI is available.
+- **Annual chances** — Divide the annual change by the previous nonuser share. With unrounded values, 2025–26 implies 4.17% and 2024–25 implies 5.32%. Neither is a directly observed probability. Nobody quits in the model, so it cannot reproduce the quarterly decline. We hold each pace fixed for 24 years.
+- **Work** — [Reported time savings](https://fred.stlouisfed.org/data/RPSGENAITSALL) were 2.08% of work hours in Q3 2026. Assuming equal hours, 2.08 ÷ 34.84 suggests about 6% saved per user. We assume half becomes output, giving a 3% bonus after training. Source for both series: Bick, Blandin and Deming, [The Rapid Adoption of Generative AI](https://doi.org/10.1287/mnsc.2025.02523).
 
 ## What we programmed
 
-- **Population** — 100 fixed residents, five jobs and three income groups starting at 60 lower, 35 middle and 5 upper. One person represents one percentage point. No births, deaths or migration.
-- **AI use** — 15 people start trained wherever AI is available. Every nonuser in those cities has a chance to join each January from 2027 through 2036. The default is 8% outside the faster scenario. Nobody quits.
-- **Work** — Training cuts output by 12%. Trained workers produce 20% more than untrained nonusers and have better promotion odds. Hunger, illness and theft reduce output.
-- **Innovation** — Research speeds up with the trained share. At 2.5, 5.5, 9 and 13 research points, cities unlock better kitchens, clinic triage, theft alerts and robots. Robots add 12% to output.
-- **Food and health** — Residents seek food at 50% hunger. Trained chefs improve meals. Ten people start ill in 2026 and 2031. Close contact spreads illness. Trained medics help recovery.
-- **Safety and budgets** — We assume AI skills also increase theft opportunities. Patrols and alerts deter theft. Theft and heavy patrols erode trust. A 25% tax funds care (30%), policing (15%), research (20%) and equal transfers (35%).
-- **Counting** — Goods, thefts and hungry or sick person-months accumulate over ten years. Other measures are snapshots. January 2036 adopters count as users before they contribute any work.
+- **Population** — Five jobs and 60 lower-, 35 middle- and 5 upper-income residents. Nobody ages or moves away. Nonusers can adopt each January starting in 2027. The last group joins in January 2050 after production ends.
+- **Research** — Only experiment 04 accelerates research in B, in proportion to the trained share. [OpenAI scientists surveyed](https://openai.com/index/science-at-the-frontier/) estimated their tasks would take 1.9 times as long without AI. Applying that to all research is an optimistic stress test. An [Anthropic study](https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf) found no increase in completed papers at six months.
+- **City** — Research unlocks kitchens, triage, theft alerts and robots at 2.5, 5.5, 9 and 13 points. Residents seek food at 50% hunger. Ten start ill in 2026 and 2031. Contact spreads illness. Hunger, illness and theft reduce output. AI confers no automatic promotion, crime or recovery effect.
+- **Budget and trust** — A 25% tax funds care (30%), patrols (15%), research (20%) and transfers (35%). Each January, the trust score keeps 85% of its old value and takes 15% from a target shaped by transfers, theft and heavy patrols. It starts at 70/100. Matching inputs can produce identical trust. This fictional score is separate from survey measures of trust in AI.
 
-## Data and sources
+**References** inside the app explains all 13 sources reviewed December 19, 2026, including OpenAI, Anthropic, Microsoft, Google DeepMind, the US Census Bureau and UK government studies.
 
-Microsoft estimated global generative AI use among ages 15–64 at [17.8% in Q1 2026](https://blogs.microsoft.com/on-the-issues/2026/05/07/the-state-of-global-ai-diffusion-in-2026/) and [18.8% in Q2](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/). That’s **+1.0 percentage point or +5.6% relative growth in one quarter**.
+## Change it and check it
 
-[OpenAI’s plan](https://openai.com/index/built-to-benefit-everyone-our-plan/) and [research outlook](https://openai.com/index/research-acceleration-view-inside-openai/) motivated the innovation test. [Anthropic’s productivity analysis](https://www.anthropic.com/research/economic-index-primitives) motivated the work test. These sources provide context. We chose all simulation rates and effects ourselves.
+Choose **Compare A & B** for both outcomes. Replay keeps your selected city and settings and restores the original map. Only your theme is stored. No play sessions are logged. **Compare 30 pairs** computes a separate batch in memory.
 
-## Reproduce
+Change defaults in [model.js](model.js) or city rules in [engine.js](engine.js). With Node installed, run `node test.cjs rerun.csv --all` and compare with [the 240 published rows](results.csv). Seeds 1–30 reproduce the paired random draws.
 
-[Raw results](results.csv) contain 240 rows covering four experiments, 30 seeds and two cities. Run `node test.cjs rerun.csv --all` to regenerate them. The tests also check that identical adoption rates produce identical cities.
+[MIT license](LICENSE). Source publications retain their own rights.

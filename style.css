@@ -77,7 +77,7 @@ footer button:hover,footer a:hover{color:var(--ink);background:transparent}
 .slider output{text-align:right}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:700}
-#seed{padding:4px}
+
 button:disabled{opacity:.6;cursor:default}
 footer{text-align:center;font-size:13px;margin-top:22px}
 dialog{background:var(--paper);border:var(--border);border-radius:20px;color:var(--ink);width:min(92vw,640px);max-height:81vh;padding:0 22px 22px}
@@ -234,7 +234,7 @@ h1{font-size:clamp(27px,2.55vw,36px);letter-spacing:-1.3px;white-space:nowrap}
 
 aside{grid-template-rows:auto 1fr auto}
 aside section{padding:14px 17px}
-.eyebrow,#runLabel{font-size:12px;letter-spacing:.55px;color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.55px;color:var(--muted)}
 .lab h2{line-height:1.15;margin-top:6px}
 .lab p{margin-top:6px}
 #compare{padding:8px 5px;margin-top:9px}
@@ -288,3 +288,13 @@ footer{flex-wrap:wrap;gap:6px 15px}
 }
 
 .exports{display:flex;gap:6px}
+
+#compareView{font-size:12px;padding:6px 9px}
+#compareView[aria-pressed=true]{background:var(--gold);color:#252638}
+.single .columnHeads,.single #metrics button{grid-template-columns:1fr 27%}
+.single .columnHeads b:last-child,.single #metrics button b:last-child{display:none}
+#switch button[aria-pressed=true]::before{content:'✓'}
+.slider{grid-template-columns:124px 1fr 61px}
+@media(max-width:490px){.slider{grid-template-columns:108px 1fr 57px}#switch button{gap:3px}}
+.benchmark a{color:inherit;font-weight:700;text-underline-offset:3px}
+#refIntro{margin-bottom:20px}

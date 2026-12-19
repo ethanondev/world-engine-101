@@ -1,5 +1,10 @@
-// Each pair tests one change. All coefficients are illustrative.
-const defaults={test:'adoption',a:8,b:15,training:12,boost:20,innovation:100,tax:25,care:30,police:15,research:20};
+// US Real-Time Population Survey, Q3 of each year. See References for scope.
+const workUse={2024:28.1940029658,2025:32.0116100815,2026:34.8442056827};
+const initialUsers=Math.round(workUse[2026]),endYear=2050;
+// Net change among previous nonusers, under the simplifying no-exit assumption.
+const impliedRate=(a,b)=>Number((100*(b-a)/(100-a)).toFixed(2));
+const defaults={test:'adoption',a:impliedRate(workUse[2025],workUse[2026]),b:impliedRate(workUse[2024],workUse[2025]),
+  training:12,boost:3,innovation:90,tax:25,care:30,police:15,research:20};
 const tools=['Smart kitchens','Clinic triage','Theft alerts','Workshop robots'];
 const thresholds=[2.5,5.5,9,13];
 const yearOf=w=>2026+w.index;
@@ -17,17 +22,17 @@ function results(w){
   return {
     users:count(usesAI),trained:count(skilled),tools:w.level,goods:Math.round(w.output),
     food:w.shortages,health:w.sickSteps,safety:w.crime,low:count(p=>p.band===0),
-    trust:Math.round(w.trust*100)
+    trust:Number((w.trust*100).toFixed(2))
   };
 }
 
 // Run one contrast at a time. Other sliders apply to both cities.
 function treatment(policy,i){
   const rate=policy.test==='adoption'&&i?policy.b:policy.a;
-  if(policy.test==='access'&&!i)return {...policy,rate:0,noAI:true};
-  if(policy.test==='training'&&i)return {...policy,rate,training:0};
-  if(policy.test==='innovation'&&!i)return {...policy,rate,innovation:0};
-  return {...policy,rate};
+  const noAI=policy.test==='access'&&!i;
+  return {...policy,noAI,rate:noAI?0:rate,
+    training:policy.test==='training'&&i?0:policy.training,
+    innovation:policy.test==='innovation'&&i?policy.innovation:0};
 }
 function startPair(seed,policies){
   return policies.map(policy=>{
@@ -41,8 +46,8 @@ function compareRuns(policy){
   const rows=[];
   for(let n=1;n<=30;n++)startPair(n,policies).forEach((w,i)=>{
     const settings=policies[i];
-    while(yearOf(w)<2036)completeYear(w,settings,settings.rate);
-    rows.push({seed:n,scenario:i?'B':'A',year:2036,test:policy.test,initialUsers:settings.noAI?0:15,
+    while(yearOf(w)<endYear)completeYear(w,settings,settings.rate);
+    rows.push({seed:n,scenario:i?'B':'A',year:endYear,test:policy.test,initialUsers:settings.noAI?0:initialUsers,
       rate:settings.rate,training:settings.training,boost:settings.boost,innovation:settings.innovation,
       tax:settings.tax,care:settings.care,police:settings.police,research:settings.research,...results(w)});
   });
