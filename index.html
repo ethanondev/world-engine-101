@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project World Engine 101</title>
+  <title>Project US World Engine</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script defer src="model.js"></script>
@@ -23,7 +23,7 @@
     <path fill="#6abc45" d="M6 3h4v2h1v1H8V5H6zm10 1h2V2h3v2h-2v1h-3z"/>
     <path fill="#bd7144" d="M3 12h19v10H3z"/><path fill="#8d4d39" d="M3 15h19v2h-5v2h-3v-2h-4v3H7v-3H3zm15 5h4v2h-4z"/>
     <path fill="#65b43a" d="M3 11h19v4h-3v-1h-3v2h-3v-2H8v2H5v-1H3z"/><path fill="#b5e650" d="M3 11h19v2H3z"/>
-  </svg><span>Project World Engine</span> <small>101</small></h1>
+  </svg><span>Project <small>US</small> World Engine</span></h1>
   <div class="controls">
     <button id="sources">References</button><button id="theme" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z"/></svg>
@@ -61,12 +61,17 @@
       <div class="heading"><b class="eyebrow">PAIRED SIMULATION</b><span id="count">100 people</span></div>
       <h2 id="question"></h2>
       <p class="sub" id="intro"></p>
-      <div id="switch"><button id="armA"></button><button id="armB"></button></div>
+      <div id="switch" role="group" aria-label="Choose a city">
+        <div class="cityHead" aria-hidden="true"><span>City</span><span>AI users<br>in 2026</span><span>Annual<br>adoption</span></div>
+        <button id="armA"><strong></strong><span></span><span></span></button>
+        <button id="armB"><strong></strong><span></span><span></span></button>
+      </div>
+      <p class="sub">Annual adoption is each nonuser’s chance of starting AI use that year.</p>
       <button id="compare">Run to 2050 →</button>
     </section>
     <section id="summary" class="panel summary single">
-      <div class="heading"><h2 id="viewTitle">Outcomes</h2><button id="compareView" aria-pressed="false">Compare A &amp; B</button></div>
-      <div class="columnHeads" aria-hidden="true"><span>Choose a measure</span><b id="col1">City A</b><b>B</b></div>
+      <div class="heading"><h2 id="viewTitle">Outcomes</h2><button id="compareView" aria-pressed="false">Compare cities</button></div>
+      <div class="columnHeads" aria-hidden="true"><span>Choose a measure</span><b id="col1"></b><b id="col2"></b></div>
       <div id="metrics" aria-label="Compare outcomes"></div>
       <p id="key"></p>
       <p id="difference"></p>
@@ -105,17 +110,17 @@
 </dialog>
 </div>
 <div id="referencePage" role="main" hidden aria-labelledby="refTitle">
-  <header role="presentation"><strong class="refBrand">Project World Engine <small>101</small></strong><button id="close">← Back to city</button></header>
+  <header role="presentation"><strong class="refBrand">Project <small>US</small> World Engine</strong><button id="close">← Back to city</button></header>
   <h1 id="refTitle" tabindex="-1">References &amp; methods</h1>
   <p id="refIntro">Evidence reviewed December 19, 2026. The first two sources inform the baseline and work bonus. The others help frame the experiments and their limits.</p>
   <section id="methods" class="panel bibliography">
     <h2>How we set the numbers</h2>
-    <p><b>Adoption.</b> For every 100 employed US adults, 32.01 reported using AI for work in the previous week in Q3 2025 and 34.84 in Q3 2026. Divide the increase by the earlier nonuser share. With unrounded survey figures, this gives 4.17% for A. Repeating the calculation for Q3 2024–25 gives 5.32% for B. These are implied yearly chances under a no-exit assumption. Surveys measure net change and cannot tell us who started or stopped.</p>
+    <p><b>Adoption.</b> For every 100 employed US adults, 32.01 reported using AI for work in the previous week in Q3 2025 and 34.84 in Q3 2026. Divide the increase by the earlier nonuser share. With unrounded survey figures, this gives 4.17% for US baseline. Repeating the calculation for Q3 2024–25 gives 5.32% for Faster adoption. These are implied yearly chances under a no-exit assumption. Surveys measure net change and cannot tell us who started or stopped.</p>
     <p><b>Limits.</b> The recent quarterly drop from 39.23% to 34.84% illustrates a trend the simulation cannot reproduce. We use the Q3 estimate as a rounded 2026 starting point. Repeating a fixed rate through 2050 is a scenario, not a forecast.</p>
     <p><b>Work.</b> Dividing 2.08% of work hours by 34.84% of workers suggests roughly 6% of user time saved if hours are equal. We assume half converts to goods, giving a 3% bonus. The 12-month training delay is adjustable. New users keep normal output during training.</p>
-    <p><b>Innovation.</b> Only experiment 04 adds a research bonus in B, scaled by the trained share. The 90% maximum is an optimistic assumption extrapolated from one survey of scientists. The four tools eventually saturate. Unlocking them sooner can change cumulative output.</p>
+    <p><b>Innovation.</b> Only the AI-assisted research city in experiment 04 gets a research bonus, scaled by the trained share. The 90% maximum is an optimistic assumption extrapolated from one survey of scientists. The four tools eventually saturate. Unlocking them sooner can change cumulative output.</p>
     <p><b>City rules.</b> A fixed population moves on a fictional grid. Food, local illness, theft, class changes and trust follow invented rules. Trust updates each January on a 0–100 scale. It blends 85% of the previous score with 15% of a target driven by transfers, theft and heavy policing. AI has no direct effect on trust. Identical conditions can give identical scores.</p>
-    <p><b>Replay and storage.</b> Both cities advance together with matching random draws. Only the selected city appears unless you compare. Replay restores the default map and keeps your factors. The app stores only your theme. Comparing 30 pairs computes 2050 outcomes in memory on the original map. The CSV includes seed IDs for reproduction. Ranges describe randomness under fixed assumptions.</p>
+    <p><b>Replay and storage.</b> Both cities advance together with matching random draws. Only the selected city appears unless you compare. Replay restores the default map and keeps your factors. The app stores only your theme. Comparing 30 pairs computes 2050 outcomes in memory on the original map. The CSV includes city names and seed IDs for reproduction. Ranges describe randomness under fixed assumptions.</p>
   </section>
   <section id="references" class="panel bibliography">
     <h2>Data and studies</h2>

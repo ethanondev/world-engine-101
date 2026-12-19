@@ -7,29 +7,31 @@ function makeCard(average=false){
     c.font=weight+' '+size+'px "Avenir Next", sans-serif';c.fillStyle=fill;c.fillText(s,x,y,width);
   };
   box(c,'#fffaf0',0,0,1080,1350);
-  text('Project World Engine 101',44,75,44,800,ink,606);
+  text('Project US World Engine',44,75,44,800,ink,606);
   text(document.querySelector('#experiments [aria-pressed=true]').textContent.trim()+' · '+(average?2050:yearOf(city())),680,74,32,800,ink,355);
   box(c,ink,0,111,1080,817);c.drawImage(canvas,0,115,1080,810);
   text(metrics[metric][0]+' · 100 residents',45,1001,49,800);
-  text(average?'2050 averages · 30 paired simulations · Map is illustrative':'Map shows city '+(arm?'B':'A')+' · '+months[city().phase]+' '+yearOf(city()),46,1047,29,600);
+  text(average?'2050 averages · 30 paired simulations · Map is illustrative':'Map shows '+policies[arm].name+' · '+months[city().phase]+' '+yearOf(city()),46,1047,29,600);
   const single=!average&&!comparing;
   pair.forEach((w,i)=>{
     if(single&&i!==arm)return;
     const x=single?45:45+i*506;
     box(c,i?'#d4f1ec':'#ffe69e',x,1080,single?988:482,135);
-    text((i?'B   ':'A   ')+treatmentLabel(i),x+20,1120,27);
+    const p=policies[i];
+    text(p.name,x+20,1114,28,800,ink,440);
+    text(p.initialUsers+' users in 2026 · '+adoptionRate(p)+' per year',x+20,1147,23,600,ink,440);
     const percent=['users','trained','low'].includes(metric);
     const score=average?(i?report.b:report.a).toFixed(2)+(percent?'%':''):value(metric,results(w)[metric]);
-    text(score,x+20,1187,55,800);
+    text(score,x+20,1199,47,800);
   });
   text(average?difference(metric,report.a,report.b):questions[policy.test][0],45,1266,34);
-  text(average&&policy.test==='adoption'?'Rates are yearly chances for nonusers. Hypothetical model.':'Simulated from 2026 · Hypothetical assumptions',45,1314,27,500);
+  text(average?'Rates are yearly chances for nonusers. Hypothetical model.':'Simulated from 2026 · Hypothetical assumptions',45,1314,27,500);
   return image;
 }
 function saveImage(average){
   setPause(true);
   const a=document.createElement('a');
-  a.href=makeCard(average).toDataURL();a.download='World-Engine-101-'+policy.test+'-'+metric+'-'+(average?'30-pairs':yearOf(city()))+'.png';a.click();
+  a.href=makeCard(average).toDataURL();a.download='Project-US-World-Engine-'+policy.test+'-'+metric+'-'+(average?'30-pairs':yearOf(city()))+'.png';a.click();
 }
 el('photo').onclick=()=>saveImage(false);
 el('meanCard').onclick=()=>saveImage(true);

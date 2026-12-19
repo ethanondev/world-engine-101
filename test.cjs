@@ -48,6 +48,15 @@ for(const test of ['access','training','innovation']){
     if(test==='innovation')assert.equal(a.innovation,0);
   }
 }
+for(const row of all){
+  const alternate=row.scenario==='B';
+  const noAI=row.test==='access'&&!alternate;
+  assert.equal(row.initialUsers,noAI?0:35);
+  assert.equal(row.rate,noAI?0:alternate&&row.test==='adoption'?5.32:4.17);
+  assert.ok(row.city.length>2);
+}
+assert.equal(treatment({...defaults,b:2},1).name,'Slower adoption');
+assert.equal(treatment({...defaults,b:defaults.a},1).name,'Matched rate');
 console.log('Four experiments passed across 30 seeds. Equal adoption rates produced identical worlds.');
 const exportRows=process.argv.includes('--all')?all:report;
 if(process.argv[2]&&process.argv[2]!=='--all')fs.writeFileSync(process.argv[2],[Object.keys(report[0]).join(','),...exportRows.map(r=>Object.values(r).join(','))].join('\n')+'\n');

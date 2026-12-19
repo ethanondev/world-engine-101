@@ -130,8 +130,14 @@ dialog::backdrop{background:#202435ad}
  .speed button{min-height:25px}
 }
 @media(max-width:370px){#status{display:none}}
-#switch{display:flex;gap:6px;margin-top:9px}
-#switch button{flex:1;padding:7px 0;font-size:14px}
+#switch{display:grid;gap:5px;margin-top:9px}
+#switch .cityHead,#switch button{display:grid;grid-template-columns:minmax(0,1fr) 22% 25%;align-items:center;text-align:right;gap:3px;font-variant-numeric:tabular-nums}
+#switch .cityHead{font-size:12px;font-weight:650;color:var(--muted);padding:0 10px;line-height:1.15}
+.cityHead span:first-child,#switch strong{text-align:left}
+#switch strong{display:flex;align-items:center;gap:5px;line-height:1.15}
+#switch strong:before{content:'';flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+#switch button[aria-pressed=true] strong:before{background:currentColor}
+#switch button{padding:7px 8px;min-height:39px;font-size:14px}
 #switch [aria-pressed=true]{background:var(--ink);color:white}
 @media(max-width:1050px){
  header{gap:12px;flex-wrap:wrap}
@@ -238,10 +244,9 @@ aside section{padding:14px 17px}
 .lab h2{line-height:1.15;margin-top:6px}
 .lab p{margin-top:6px}
 #compare{padding:8px 5px;margin-top:9px}
-#switch button{padding:6px}
-#metrics button,.columnHeads{display:grid;grid-template-columns:1fr 21% 21%;gap:4px;width:100%;font-size:14px;text-align:left;padding:4px 8px;line-height:1.2;font-variant-numeric:tabular-nums}
+#metrics button,.columnHeads{display:grid;grid-template-columns:1fr 25% 25%;gap:4px;width:100%;font-size:14px;text-align:left;padding:4px 8px;line-height:1.2;font-variant-numeric:tabular-nums}
 .columnHeads{font-size:12px;color:var(--muted);margin-top:5px}
-.columnHeads b,#metrics b{text-align:right}
+.columnHeads b,#metrics b{text-align:right;overflow-wrap:anywhere}
 #metrics button{border:none;border-radius:7px;background:none;font-weight:550}
 #metrics button:hover{background:#8c90b428}
 #metrics button[aria-pressed=true]{background:#d4f1ec;color:#133c3a;font-weight:750}
@@ -269,7 +274,7 @@ footer{flex-wrap:wrap;gap:6px 15px}
  .summary{grid-row:auto}
  #metrics button{padding:7px 8px;font-size:14px}
  #switch button{font-size:13px}
- #overlay{max-width:96%}
+ #overlay{max-width:96%;white-space:normal;width:max-content;text-align:center}
  footer span{width:100%}
 }
 @media(max-width:380px){#switch button{font-size:12px}.slider output{font-size:12px}}
@@ -291,10 +296,17 @@ footer{flex-wrap:wrap;gap:6px 15px}
 
 #compareView{font-size:12px;padding:6px 9px}
 #compareView[aria-pressed=true]{background:var(--gold);color:#252638}
-.single .columnHeads,.single #metrics button{grid-template-columns:1fr 27%}
+.single .columnHeads,.single #metrics button{grid-template-columns:1fr 47%}
 .single .columnHeads b:last-child,.single #metrics button b:last-child{display:none}
-#switch button[aria-pressed=true]::before{content:'✓'}
 .slider{grid-template-columns:124px 1fr 61px}
 @media(max-width:490px){.slider{grid-template-columns:108px 1fr 57px}#switch button{gap:3px}}
 .benchmark a{color:inherit;font-weight:700;text-underline-offset:3px}
 #refIntro{margin-bottom:20px}
+
+h1 small,.refBrand small{vertical-align:middle;margin:0;padding:2px 6px;font-size:.72em;letter-spacing:0}
+@media(max-width:380px){
+ .columnHeads{font-size:11px}
+ #switch .cityHead{font-size:11px}
+ #switch button{padding:6px}
+ #compareView{padding:6px}
+}

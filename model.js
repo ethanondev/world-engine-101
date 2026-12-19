@@ -30,7 +30,14 @@ function results(w){
 function treatment(policy,i){
   const rate=policy.test==='adoption'&&i?policy.b:policy.a;
   const noAI=policy.test==='access'&&!i;
-  return {...policy,noAI,rate:noAI?0:rate,
+  const names={
+    adoption:[policy.a===defaults.a?'US baseline':'Custom baseline',
+      policy.b>policy.a?'Faster adoption':policy.b<policy.a?'Slower adoption':'Matched rate'],
+    access:['No AI','AI access'],
+    training:[policy.training+'-month training','Instant training'],
+    innovation:['Standard research','AI-assisted research']
+  };
+  return {...policy,name:names[policy.test][i],initialUsers:noAI?0:initialUsers,noAI,rate:noAI?0:rate,
     training:policy.test==='training'&&i?0:policy.training,
     innovation:policy.test==='innovation'&&i?policy.innovation:0};
 }
@@ -47,7 +54,7 @@ function compareRuns(policy){
   for(let n=1;n<=30;n++)startPair(n,policies).forEach((w,i)=>{
     const settings=policies[i];
     while(yearOf(w)<endYear)completeYear(w,settings,settings.rate);
-    rows.push({seed:n,scenario:i?'B':'A',year:endYear,test:policy.test,initialUsers:settings.noAI?0:initialUsers,
+    rows.push({seed:n,scenario:i?'B':'A',city:settings.name,year:endYear,test:policy.test,initialUsers:settings.initialUsers,
       rate:settings.rate,training:settings.training,boost:settings.boost,innovation:settings.innovation,
       tax:settings.tax,care:settings.care,police:settings.police,research:settings.research,...results(w)});
   });
